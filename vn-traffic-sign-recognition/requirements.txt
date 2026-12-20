@@ -1,0 +1,29 @@
+# Phiên bản đã kiểm chứng trên máy phát triển (Windows 11, Python 3.11.9, CUDA 12.4).
+# PyTorch GPU: cài theo hướng dẫn https://pytorch.org (ví dụ: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124)
+torch==2.6.0
+torchvision==0.21.0
+ultralytics==8.4.115
+opencv-python==4.10.0.84
+numpy==2.2.6
+pillow==12.3.0
+pyyaml
+pycocotools
+matplotlib==3.10.8
+onnx==1.21.0
+onnxruntime-gpu==1.27.0
+openvino==2026.1.0
+# --- web backend
+fastapi==0.115.6
+uvicorn==0.34.0
+SQLAlchemy==2.0.36
+pydantic==2.10.4
+pydantic-settings==2.15.0
+PyJWT==2.9.0
+bcrypt==5.0.0
+python-multipart==0.0.20
+websockets==14.1
+# --- test & quality
+pytest==9.0.3
+httpx==0.26.0
+ruff==0.16.4
+playwright==1.62.0

@@ -1,0 +1,11 @@
+# /etc/systemd/system/vntsr-backup.timer — chạy vntsr-backup.service mỗi ngày lúc 02:30  [ĐỀ XUẤT]
+[Unit]
+Description=VN-TSR - lich sao luu hang ngay
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

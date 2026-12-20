@@ -1,0 +1,344 @@
+{
+  "model_id": "E01_yolov8n_base",
+  "split": "val",
+  "generated_at": "2026-12-06T14:29:57",
+  "operating_conf": 0.15,
+  "operating_source": "self",
+  "n_images": 578,
+  "n_gt": 1431,
+  "n_pred_above_conf": 1346,
+  "tp": 930,
+  "fp_types": {
+    "trung_lap": 12,
+    "sai_lop": 233,
+    "lech_vi_tri": 10,
+    "lech_va_sai_lop": 1,
+    "nen": 160
+  },
+  "fn_types": {
+    "bi_gan_sai_lop": 139,
+    "duoi_nguong": 176,
+    "dinh_vi_kem": 1,
+    "khong_phat_hien": 185
+  },
+  "fn_types_by_size": {
+    "nho": {
+      "bi_gan_sai_lop": 13,
+      "duoi_nguong": 104,
+      "dinh_vi_kem": 1,
+      "khong_phat_hien": 115
+    },
+    "vua": {
+      "bi_gan_sai_lop": 92,
+      "duoi_nguong": 68,
+      "dinh_vi_kem": 0,
+      "khong_phat_hien": 64
+    },
+    "lon": {
+      "bi_gan_sai_lop": 34,
+      "duoi_nguong": 4,
+      "dinh_vi_kem": 0,
+      "khong_phat_hien": 6
+    }
+  },
+  "recall_by_size": [
+    {
+      "bucket": "nho",
+      "n_gt": 571,
+      "recall": 0.5919
+    },
+    {
+      "bucket": "vua",
+      "n_gt": 699,
+      "recall": 0.6795
+    },
+    {
+      "bucket": "lon",
+      "n_gt": 161,
+      "recall": 0.7267
+    }
+  ],
+  "recall_by_train_frequency": [
+    {
+      "bucket": "hiem",
+      "n_gt": 83,
+      "recall": 0.2048
+    },
+    {
+      "bucket": "vua",
+      "n_gt": 158,
+      "recall": 0.5127
+    },
+    {
+      "bucket": "nhieu",
+      "n_gt": 1190,
+      "recall": 0.6992
+    }
+  ],
+  "recall_by_group": [
+    {
+      "bucket": "cam",
+      "n_gt": 826,
+      "recall": 0.6864,
+      "group_name": "Biển báo cấm"
+    },
+    {
+      "bucket": "chi_dan",
+      "n_gt": 87,
+      "recall": 0.4023,
+      "group_name": "Biển chỉ dẫn"
+    },
+    {
+      "bucket": "hieu_lenh",
+      "n_gt": 196,
+      "recall": 0.7908,
+      "group_name": "Biển hiệu lệnh"
+    },
+    {
+      "bucket": "nguy_hiem",
+      "n_gt": 282,
+      "recall": 0.5496,
+      "group_name": "Biển nguy hiểm và cảnh báo"
+    },
+    {
+      "bucket": "phu",
+      "n_gt": 39,
+      "recall": 0.4359,
+      "group_name": "Biển phụ"
+    },
+    {
+      "bucket": "khac",
+      "n_gt": 1,
+      "recall": 1.0,
+      "group_name": "Biển thông tin khác"
+    }
+  ],
+  "recall_by_direction": [
+    {
+      "bucket": "co_huong",
+      "n_gt": 305,
+      "recall": 0.6131
+    },
+    {
+      "bucket": "khong_huong",
+      "n_gt": 1126,
+      "recall": 0.6599
+    }
+  ],
+  "top_confusions": [
+    {
+      "gt": "W.207",
+      "gt_name": "Giao nhau với đường không ưu tiên",
+      "pred": "W.203b",
+      "pred_name": "Đường bị thu hẹp về phía trái",
+      "count": 14,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "P.124a",
+      "gt_name": "Cấm quay đầu",
+      "pred": "P.123a",
+      "pred_name": "Cấm rẽ trái",
+      "count": 13,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "W.203c",
+      "gt_name": "Đường bị thu hẹp về phía phải",
+      "pred": "W.203b",
+      "pred_name": "Đường bị thu hẹp về phía trái",
+      "count": 10,
+      "mirror_pair": true,
+      "same_group": true
+    },
+    {
+      "gt": "W.205a",
+      "gt_name": "Giao nhau với đường đồng cấp",
+      "pred": "W.224",
+      "pred_name": "Đường người đi bộ cắt ngang",
+      "count": 9,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "W.224",
+      "gt_name": "Đường người đi bộ cắt ngang",
+      "pred": "W.207",
+      "pred_name": "Giao nhau với đường không ưu tiên",
+      "count": 9,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "P.127-40",
+      "gt_name": "Giới hạn tốc độ (40km/h)",
+      "pred": "P.124a",
+      "pred_name": "Cấm quay đầu",
+      "count": 8,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "W.201a",
+      "gt_name": "Chỗ ngoặt nguy hiểm vòng bên trái",
+      "pred": "W.224",
+      "pred_name": "Đường người đi bộ cắt ngang",
+      "count": 7,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "P.123a",
+      "gt_name": "Cấm rẽ trái",
+      "pred": "B.8a",
+      "pred_name": "Cấm xe sơ-mi rơ-moóc",
+      "count": 7,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "W.246a",
+      "gt_name": "Chướng ngoại vật phía trước",
+      "pred": "W.221b",
+      "pred_name": "Gồ giảm tốc phía trước",
+      "count": 7,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "P.127-40",
+      "gt_name": "Giới hạn tốc độ (40km/h)",
+      "pred": "P.123b",
+      "pred_name": "Cấm rẽ phải",
+      "count": 7,
+      "mirror_pair": false,
+      "same_group": true
+    },
+    {
+      "gt": "R.303",
+      "gt_name": "Nơi giao nhau chạy theo vòng xuyến",
+      "pred": "P.130",
+      "pred_name": "Cấm dừng và đỗ xe",
+      "count": 7,
+      "mirror_pair": false,
+      "same_group": false
+    },
+    {
+      "gt": "W.203c",
+      "gt_name": "Đường bị thu hẹp về phía phải",
+      "pred": "W.245a",
+      "pred_name": "Đi chậm",
+      "count": 6,
+      "mirror_pair": false,
+      "same_group": true
+    }
+  ],
+  "worst_classes": [
+    {
+      "code": "R.303",
+      "name_vi": "Nơi giao nhau chạy theo vòng xuyến",
+      "n_gt": 13,
+      "ap50_95": 0.0,
+      "recall": 0.0,
+      "train_boxes": 28
+    },
+    {
+      "code": "I.409",
+      "name_vi": "Chỗ quay xe",
+      "n_gt": 5,
+      "ap50_95": 0.0,
+      "recall": 0.0,
+      "train_boxes": 21
+    },
+    {
+      "code": "W.246a",
+      "name_vi": "Chướng ngoại vật phía trước",
+      "n_gt": 14,
+      "ap50_95": 0.0,
+      "recall": 0.0,
+      "train_boxes": 59
+    },
+    {
+      "code": "S.505a-XT-CT",
+      "name_vi": "Xe tải và xe công",
+      "n_gt": 1,
+      "ap50_95": 0.0,
+      "recall": 0.0,
+      "train_boxes": 26
+    },
+    {
+      "code": "W.205a",
+      "name_vi": "Giao nhau với đường đồng cấp",
+      "n_gt": 9,
+      "ap50_95": 0.0042,
+      "recall": 0.0,
+      "train_boxes": 12
+    },
+    {
+      "code": "P.124a",
+      "name_vi": "Cấm quay đầu",
+      "n_gt": 18,
+      "ap50_95": 0.0122,
+      "recall": 0.0,
+      "train_boxes": 50
+    },
+    {
+      "code": "P.124d",
+      "name_vi": "Cấm rẽ phải và quay đầu",
+      "n_gt": 10,
+      "ap50_95": 0.0859,
+      "recall": 0.0,
+      "train_boxes": 6
+    },
+    {
+      "code": "S.505a-XM",
+      "name_vi": "Chỉ dành cho xe máy",
+      "n_gt": 16,
+      "ap50_95": 0.0871,
+      "recall": 0.0,
+      "train_boxes": 2
+    },
+    {
+      "code": "I.407a",
+      "name_vi": "Đường một chiều",
+      "n_gt": 28,
+      "ap50_95": 0.1081,
+      "recall": 0.2143,
+      "train_boxes": 134
+    },
+    {
+      "code": "W.221b",
+      "name_vi": "Gồ giảm tốc phía trước",
+      "n_gt": 11,
+      "ap50_95": 0.1165,
+      "recall": 0.3636,
+      "train_boxes": 42
+    }
+  ],
+  "definitions": {
+    "size_area_px2": [
+      1024,
+      9216
+    ],
+    "train_frequency_edges": [
+      30,
+      100
+    ],
+    "iou_match": 0.5,
+    "fp": {
+      "trung_lap": "Trùng lặp",
+      "sai_lop": "Sai lớp",
+      "lech_vi_tri": "Lệch vị trí",
+      "lech_va_sai_lop": "Lệch + sai lớp",
+      "nen": "Báo nhầm nền"
+    },
+    "fn": {
+      "bi_gan_sai_lop": "Bị gán sai lớp",
+      "duoi_nguong": "Điểm dưới ngưỡng",
+      "dinh_vi_kem": "Định vị kém",
+      "khong_phat_hien": "Không phát hiện"
+    }
+  }
+}

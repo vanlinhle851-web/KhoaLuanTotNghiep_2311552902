@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph PC["Máy Windows 11 · GPU NVIDIA 4 GB · Python 3.11 · Node"]
+        subgraph PROC["uvicorn backend.app.main:app — cổng 8000"]
+            API["/api/v1 (REST + WebSocket)"]
+            REP["/reports (tĩnh)"]
+            SPA["/ → frontend/dist (SPA)"]
+        end
+        VITE["Vite dev server :5173<br/>(chỉ khi phát triển giao diện)"]
+        DB[("backend/storage/vntsr.db")]
+        UP[("backend/storage/uploads/")]
+        ART[("artifacts/")]
+        ML["Pipeline ML (CLI)<br/>python -m ml.*"]
+        GPU["CUDA GPU"]
+    end
+    BRW["Trình duyệt"]
+
+    BRW -->|"HTTP :8000"| PROC
+    BRW -.->|"HTTP :5173 (dev)"| VITE
+    VITE -.->|"proxy /api, /reports"| PROC
+    API --> DB
+    API --> UP
+    API --> ART
+    API --> GPU
+    ML --> ART
+    ML --> GPU

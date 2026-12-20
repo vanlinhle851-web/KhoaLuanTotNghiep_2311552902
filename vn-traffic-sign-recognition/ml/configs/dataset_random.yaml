@@ -1,0 +1,21 @@
+# Biến thể CHIA NGẪU NHIÊN THEO ẢNH của VNTS — chỉ dùng cho nghiên cứu rò rỉ dữ liệu (thực nghiệm E11).
+# Mỗi ảnh là một "cảnh" riêng (max_scene_len = 1) nên các khung hình liên tiếp gần giống nhau rơi vào cả train lẫn test,
+# đúng như cách chia phổ biến trong các notebook công khai. KHÔNG dùng số đo trên tập này để kết luận về model.
+name: vnts_random
+version: v1
+source:
+  kaggle_ref: maitam/vietnamese-traffic-signs
+  license: CC-BY-SA-4.0
+  url: https://www.kaggle.com/datasets/maitam/vietnamese-traffic-signs
+raw_dir: data/raw/vnts/archive
+out_dir: data/processed/vnts_random
+report_dir: artifacts/reports/data_random
+seed: 42
+split:
+  ratios: {train: 0.627, val: 0.180, test: 0.193}   # cùng tỉ lệ với cách chia theo cảnh để so sánh công bằng
+  scene_cut_threshold: -1.0
+  max_scene_len: 1
+leakage_check:
+  dhash_size: 8
+  max_hamming: 4
+link_mode: hardlink

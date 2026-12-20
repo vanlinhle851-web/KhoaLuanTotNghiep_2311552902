@@ -1,0 +1,15 @@
+# Model CÓ SẴN do bên thứ ba huấn luyện trên chính bộ VNTS — dùng làm mô hình tham chiếu / demo.
+# LƯU Ý PHƯƠNG PHÁP: các model này được huấn luyện theo cách chia dữ liệu của tác giả gốc (chia theo ảnh),
+# nên ảnh trong tập test của dự án có thể đã nằm trong tập train của họ. Số đo trên test của dự án cho
+# các model này KHÔNG dùng để so sánh công bằng với các thực nghiệm E01..E10 — chỉ để tham khảo.
+models:
+  X01_ref_yolo11m_kaggle:
+    family: ultralytics
+    arch: YOLO11m
+    imgsz: 640
+    path: artifacts/models/X01_ref_yolo11m_kaggle/best.pt
+    author: duchung03 (Kaggle)
+    url: https://www.kaggle.com/code/duchung03/yolo11n-vn-traffic-sign-detection
+    license: "Notebook công khai trên Kaggle — cần xác minh giấy phép trên trang notebook; trọng số nền Ultralytics AGPL-3.0"
+    note: "Tác giả fine-tune yolo11m.pt 70 epoch, imgsz 640; kết quả tác giả báo trên tập val của họ: mAP@0.5 = 0.988, mAP@0.5:0.95 = 0.821 (results.csv gốc lưu tại artifacts/external/)."
+    artifacts_dir: artifacts/external/kaggle_duchung03_yolo11n/runs/detect/train

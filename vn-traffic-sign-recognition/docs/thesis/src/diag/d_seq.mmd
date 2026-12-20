@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant U as Trình duyệt
+    participant A as FastAPI
+    participant S as Dịch vụ nhận diện
+    participant E as Engine
+    participant D as SQLite
+    U->>A: POST /api/v1/detect (ảnh, model_id, conf, iou)
+    A->>A: Kiểm tra JWT và quyền
+    A->>S: Kiểm tra kích thước, loại file, giải mã ảnh
+    S->>D: Đọc trạng thái model (bật, mặc định)
+    S->>E: Lấy engine từ bộ đệm hoặc nạp mới
+    E->>E: Tiền xử lý, suy luận, hậu xử lý
+    E-->>S: Danh sách phát hiện
+    S->>S: Gắn thông tin biển, gắn cờ tin cậy
+    S->>D: Ghi detection_runs và detection_items
+    S-->>A: Kết quả
+    A-->>U: 200 JSON

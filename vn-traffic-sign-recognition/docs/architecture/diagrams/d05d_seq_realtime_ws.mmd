@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant CAM as Camera (trình duyệt)
+    participant SPA
+    participant WS as API /realtime (WebSocket)
+    participant MS as model_service
+    SPA->>WS: Kết nối ws://…/api/v1/realtime?token=…&model_id=…&conf=…
+    WS->>WS: user_from_token, resolve(model_id), validate_thresholds
+    alt Token sai hoặc tham số sai
+        WS-->>SPA: {"type": "error", code} rồi đóng (4401 hoặc 4400)
+    else Hợp lệ
+        WS-->>SPA: {"type": "ready", model_id, conf}
+        loop Mỗi khung (SPA chỉ gửi khung mới khi đã nhận kết quả khung trước)
+            CAM->>SPA: Khung video
+            SPA->>WS: Nhị phân JPEG
+            WS->>MS: predict (thread pool)
+            MS-->>WS: detections, latency_ms
+            WS-->>SPA: {"type": "result", detections, latency_ms}
+        end
+        opt Đổi model hoặc ngưỡng giữa chừng
+            SPA->>WS: Văn bản JSON {model_id?, conf?}
+            WS-->>SPA: {"type": "ready"} hoặc {"type": "error"}
+        end
+    end
+    Note over WS: BR-RT-01: không lưu từng khung. Muốn giữ khung nào thì SPA gọi POST /detect với kind = snapshot.

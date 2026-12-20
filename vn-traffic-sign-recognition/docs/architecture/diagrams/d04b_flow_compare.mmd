@@ -1,0 +1,14 @@
+flowchart TD
+    S(["Người dùng chọn ảnh + 2–4 model"]) --> C{"BR-CMP-01: 2 ≤ số model ≤ 4<br/>và không trùng?"}
+    C -- không --> E1["400 INVALID_MODEL_COUNT"]
+    C -- có --> M{"Mọi model có trong registry, đang bật<br/>và ngưỡng hợp lệ cho từng model?"}
+    M -- không --> E2["404 NOT_FOUND / 400 MODEL_DISABLED<br/>/ 400 INVALID_THRESHOLD"]
+    M -- có --> I{"Ảnh hợp lệ (BR-DET-01)?"}
+    I -- không --> E3["400 lỗi ảnh (như D04a)"]
+    I -- có --> LOOP["Suy luận lần lượt từng model (chưa ghi gì)<br/>model lỗi → ghi vào errors[], tiếp tục model kế"]
+    LOOP --> ANY{"Có ít nhất một model<br/>thành công?"}
+    ANY -- không --> E4["503 MODEL_LOAD_FAILED / 500 INFERENCE_FAILED<br/>không lưu ảnh, không ghi lượt nào"]
+    ANY -- có --> G["Sinh compare_group (UUID), lưu ảnh MỘT lần"]
+    G --> TX["INSERT run kind=compare cho các model thành công<br/>trong MỘT transaction"]
+    TX -- COMMIT lỗi --> RB["ROLLBACK + xoá ảnh vừa ghi"]
+    TX -- COMMIT ok --> OK(["200 OK: compare_group, runs[] (số hộp, độ trễ)<br/>+ errors[] của model lỗi (FR-040)"])

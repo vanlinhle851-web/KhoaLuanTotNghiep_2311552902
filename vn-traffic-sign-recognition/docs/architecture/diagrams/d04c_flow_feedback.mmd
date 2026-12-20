@@ -1,0 +1,16 @@
+flowchart TD
+    S(["Người dùng bấm Đúng / Sai trên một biển"]) --> F{"feedback là correct, wrong<br/>hoặc null (xoá phản hồi)?"}
+    F -- không --> E422["422 VALIDATION_ERROR"]
+    F -- có --> X{"Lượt tồn tại?"}
+    X -- không --> E404["404 NOT_FOUND"]
+    X -- có --> O{"BR-HIS-01: lượt thuộc về người dùng<br/>hoặc người dùng là admin?"}
+    O -- không --> E403["403 FORBIDDEN"]
+    O -- có --> IT{"Biển thuộc lượt này?"}
+    IT -- không --> E404b["404 NOT_FOUND"]
+    IT -- có --> U
+    U["UPDATE detection_items.feedback"] --> A{"review_status của lượt<br/>đang là auto?"}
+    A -- có --> KEEP["Giữ auto"]
+    A -- không --> P{"BR-DET-06: còn biển chưa tin cậy<br/>chưa có phản hồi?"}
+    P -- còn --> NR["review_status = needs_review"]
+    P -- hết --> RV["review_status = reviewed"]
+    KEEP & NR & RV --> AL["INSERT audit_logs, COMMIT"] --> OK(["200 OK: lượt đã cập nhật"])

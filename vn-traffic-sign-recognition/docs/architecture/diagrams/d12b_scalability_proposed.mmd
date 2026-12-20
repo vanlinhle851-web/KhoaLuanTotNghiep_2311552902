@@ -1,0 +1,8 @@
+flowchart LR
+    LB["Nginx<br/>(cân bằng tải, cache tĩnh)"] --> W1["uvicorn worker 1<br/>(API, không giữ model)"]
+    LB --> W2["uvicorn worker 2"]
+    W1 & W2 -->|"HTTP/gRPC nội bộ"| INF["Dịch vụ suy luận riêng<br/>(Triton/ONNX Runtime,<br/>gộp batch động, TensorRT FP16)"]
+    W1 & W2 --> PG[("PostgreSQL<br/>connection pool")]
+    W1 & W2 --> OBJ[("Object storage<br/>cho ảnh tải lên")]
+    INF --> GPU["1..n GPU"]
+    MON["Giám sát: Prometheus + Grafana<br/>độ trễ p95, tỉ lệ needs_review"] -.-> W1 & W2 & INF

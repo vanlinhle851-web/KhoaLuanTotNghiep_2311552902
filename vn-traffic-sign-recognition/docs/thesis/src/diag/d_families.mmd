@@ -1,0 +1,14 @@
+flowchart TB
+    subgraph A["(a) Một giai đoạn: YOLOv8, YOLO11, YOLO26"]
+        direction LR
+        A1["Ảnh"] --> A2["Backbone"] --> A3["Neck FPN/PAN"] --> A4["Đầu dự đoán dày đặc<br/>tại 3 tỉ lệ"] --> A5["NMS<br/>(YOLO26: không cần)"]
+    end
+    subgraph B["(b) Hai giai đoạn: Faster R-CNN"]
+        direction LR
+        B1["Ảnh"] --> B2["Backbone + FPN"] --> B3["RPN đề xuất vùng"] --> B4["RoI Align, đầu<br/>phân loại và hồi quy"] --> B5["NMS"]
+    end
+    subgraph C["(c) Transformer: RT-DETR"]
+        direction LR
+        C1["Ảnh"] --> C2["Backbone CNN"] --> C3["Bộ mã hoá lai"] --> C4["Bộ giải mã với<br/>truy vấn đối tượng"] --> C5["Tập dự đoán,<br/>không cần NMS"]
+    end
+    A ~~~ B ~~~ C

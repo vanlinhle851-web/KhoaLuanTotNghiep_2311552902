@@ -1,0 +1,51 @@
+erDiagram
+    direction LR
+    users ||--o{ detection_runs : "tạo"
+    detection_runs ||--o{ detection_items : "gồm"
+    users |o--o{ model_settings : "cập nhật"
+    users |o--o{ audit_logs : "thực hiện"
+    users {
+        int id PK
+        string username UK
+        string password_hash
+        string role
+        bool is_active
+        datetime created_at
+    }
+    detection_runs {
+        int id PK
+        int user_id FK
+        string kind
+        string compare_group
+        string model_id
+        string model_version
+        string image_path
+        float conf
+        float iou
+        float latency_ms
+        string review_status
+        datetime created_at
+    }
+    detection_items {
+        int id PK
+        int run_id FK
+        int class_id
+        string class_code
+        float score
+        float x1_y1_x2_y2
+        bool trusted
+        string feedback
+    }
+    model_settings {
+        string model_id PK
+        bool enabled
+        bool is_default
+        int updated_by FK
+    }
+    audit_logs {
+        int id PK
+        int user_id FK
+        string action
+        string target
+        datetime created_at
+    }

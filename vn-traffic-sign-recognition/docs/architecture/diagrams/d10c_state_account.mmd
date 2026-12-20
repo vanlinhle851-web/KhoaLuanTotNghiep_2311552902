@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> hoat_dong: Đăng ký (role = user) hoặc seed khi khởi động
+    hoat_dong --> bi_khoa: Admin khoá (PATCH /admin/users/{id} is_active=false)
+    bi_khoa --> hoat_dong: Admin mở khoá
+    note right of bi_khoa
+        Đăng nhập → 403 ACCOUNT_LOCKED
+        Token cũ → 401 ở yêu cầu kế tiếp
+    end note

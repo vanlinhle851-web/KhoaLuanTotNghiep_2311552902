@@ -1,0 +1,9 @@
+flowchart TD
+    Q["run_queue đọc lại queue.txt"] --> N{"Còn thực nghiệm chưa done<br/>và chưa lỗi trong phiên?"}
+    N -- không --> FIN["QUEUE FINISHED, ghi status.json"]
+    N -- có --> T["Tiến trình con: python -m ml.train --exp X<br/>(VRAM được giải phóng khi tiến trình kết thúc)"]
+    T --> R{"Mã thoát = 0?"}
+    R -- có --> D["run_meta.status = done,<br/>chép best.* sang artifacts/models"]
+    R -- không --> F["run_meta.status = failed + error,<br/>đánh dấu lỗi, chuyển thực nghiệm kế tiếp"]
+    D & F --> Q
+    T -.-> L["Log đầy đủ: artifacts/experiments/_queue/<id>.log"]

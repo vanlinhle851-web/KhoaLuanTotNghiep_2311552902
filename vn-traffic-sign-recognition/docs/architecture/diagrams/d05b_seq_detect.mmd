@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    participant SPA
+    participant API as API /detect
+    participant MS as model_service
+    participant DS as detection_service
+    participant ENG as Engine
+    participant FS as Kho ảnh
+    participant DB
+    SPA->>API: POST /api/v1/detect (multipart: image, model_id?, conf?, iou?, kind)
+    API->>API: current_user (giải mã JWT, kiểm user còn hoạt động)
+    API->>MS: resolve(model_id) — BR-DET-03
+    MS->>DB: SELECT model_settings
+    MS-->>API: spec (đường dẫn trọng số, imgsz, operating_conf, version)
+    API->>DS: validate_thresholds — BR-DET-02
+    API->>DS: decode_image — BR-DET-01
+    API->>DS: run_detection (trong thread pool)
+    DS->>MS: predict(spec, ảnh, conf, iou)
+    MS->>MS: engine(spec): LRU, nạp nếu chưa có, đẩy model cũ nhất khi vượt 3
+    MS->>ENG: predict (giữ khoá suy luận)
+    ENG-->>MS: danh sách Detection(class_id, score, box)
+    MS-->>DS: detections, latency_ms
+    DS->>FS: Ghi uploads/YYYYMM/uuid.jpg
+    DS->>DS: review_status = needs_review nếu có điểm < 0.60 (BR-DET-05)
+    DS->>DB: INSERT detection_runs + detection_items, COMMIT
+    DS-->>API: run
+    API-->>SPA: 200 run (items kèm mã biển, tên tiếng Việt, trusted)
+    Note over API,ENG: Lỗi nạp model → 503 MODEL_LOAD_FAILED, lỗi suy luận → 500 INFERENCE_FAILED. Cả hai xảy ra trước khi ghi file và CSDL.

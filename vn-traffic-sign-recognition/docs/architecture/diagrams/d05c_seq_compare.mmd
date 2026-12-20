@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    participant SPA
+    participant API as API /compare
+    participant MS as model_service
+    participant DS as detection_service
+    participant FS as Kho ảnh
+    participant DB
+    SPA->>API: POST /api/v1/compare (image, model_ids = "A,B,C", conf?, iou?)
+    API->>API: BR-CMP-01: 2 đến 4 model, không trùng
+    loop Mỗi model_id
+        API->>MS: resolve(model_id)
+        API->>DS: validate_thresholds(conf, iou, spec)
+    end
+    API->>DS: decode_image
+    API->>DS: run_compare (thread pool)
+    loop Mỗi model (tuần tự)
+        DS->>MS: predict
+        opt Model lỗi (AppError)
+            DS->>DS: errors.append({model_id, code, message})
+        end
+    end
+    alt Tất cả model đều lỗi
+        DS-->>API: ném lỗi đầu tiên (503 hoặc 500)
+        API-->>SPA: envelope lỗi, không có gì được ghi
+    else Ít nhất một model thành công
+        DS->>FS: save_image (một lần cho cả nhóm)
+        DS->>DB: INSERT run + items cho các model thành công (compare_group = uuid4), một COMMIT
+        Note over DS,FS: COMMIT lỗi → ROLLBACK và xoá ảnh vừa ghi
+        API-->>SPA: 200 {compare_group, runs[], errors[]}
+    end

@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant SPA
+    participant API as API /history
+    participant DB
+    SPA->>API: GET /history?page&page_size&model_id&kind&review_status&class_id&date_from&date_to
+    API->>API: scoped(): user thường chỉ thấy lượt của mình (BR-HIS-01)
+    API->>DB: SELECT COUNT(*) + SELECT … ORDER BY created_at DESC LIMIT/OFFSET
+    API-->>SPA: 200 {items, total, page, page_size}
+    SPA->>API: GET /history/export.csv (cùng bộ lọc)
+    API->>DB: SELECT lượt + biển theo phạm vi
+    API-->>SPA: 200 text/csv (UTF-8 BOM, mở được bằng Excel)

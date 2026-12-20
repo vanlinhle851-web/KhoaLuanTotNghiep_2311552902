@@ -1,0 +1,21 @@
+flowchart LR
+    U["Người dùng<br/>(role user)"]
+    A["Quản trị viên<br/>(role admin)"]
+    R["Nhà nghiên cứu / Sinh viên<br/>(dòng lệnh, máy GPU)"]
+
+    subgraph SYS["Ranh giới hệ thống VN-TSR"]
+        WEB["Ứng dụng web VN-TSR<br/>React SPA + FastAPI + SQLite"]
+        ML["Pipeline học máy ngoại tuyến<br/>ml/* (Ultralytics, torchvision)"]
+        ART[("artifacts/<br/>trọng số, registry.json,<br/>summary.json, hình")]
+    end
+
+    KG["Kaggle<br/>bộ dữ liệu VNTS (CC BY-SA 4.0)<br/>+ model tham chiếu bên thứ ba"]
+    PW["Kho trọng số pretrained<br/>Ultralytics (GitHub releases)<br/>torchvision (download.pytorch.org)"]
+
+    U -->|"HTTPS/HTTP: tải ảnh, so sánh,<br/>WebSocket camera, xem lịch sử"| WEB
+    A -->|"HTTP: quản lý người dùng, bật/tắt model,<br/>xem thống kê toàn hệ thống"| WEB
+    R -->|"CLI: chuẩn bị dữ liệu, huấn luyện,<br/>đánh giá, xuất báo cáo"| ML
+    ML -->|"ghi file"| ART
+    WEB -->|"đọc file (registry, báo cáo, trọng số)"| ART
+    KG -.->|"tải một lần (Kaggle API)"| ML
+    PW -.->|"tải một lần khi huấn luyện"| ML

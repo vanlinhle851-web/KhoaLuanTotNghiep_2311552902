@@ -1,0 +1,32 @@
+qcvn41|Bộ Giao thông Vận tải, *QCVN 41:2024/BGTVT — Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ*, ban hành ngày 15/11/2024, hiệu lực từ 01/01/2025. [Trực tuyến]. Địa chỉ: https://hethongphapluat.com/quy-chuan-ky-thuat-quoc-gia-qcvn-41-2024-bgtvt-ve-bao-hieu-duong-bo/chuong-1 (truy cập 05/12/2026).
+vnts|maitam, "Vietnam Traffic Signs (VNTS)," Kaggle Datasets, giấy phép CC BY-SA 4.0. [Trực tuyến]. Địa chỉ: https://www.kaggle.com/datasets/maitam/vietnamese-traffic-signs (truy cập 05/12/2026).
+lim2023|X. R. Lim, C. P. Lee, K. M. Lim, T. S. Ong, A. Alqahtani, and M. Ali, "Recent advances in traffic sign recognition: Approaches and datasets," *Sensors*, vol. 23, no. 10, Art. no. 4674, 2023, doi: 10.3390/s23104674.
+cu2024|T. T. A. Cu, X. C. Vuong, C. T. Nguyen, T. T. Vu, and T. A. Nguyen, "Detection of Vietnamese traffic danger and warning signs via deep learning," *Journal of Engineering Science and Technology*, vol. 19, no. 1, pp. 133–145, 2024.
+tung2024|P. X. Tung, N. L. Thien, P. V. B. Ngoc, and M. H. Vu, "Research and development of a traffic sign recognition module in Vietnam," *Engineering, Technology & Applied Science Research*, vol. 14, no. 1, pp. 12740–12744, 2024, doi: 10.48084/etasr.6658.
+kaggle_duchung|duchung03, "yolo11n-vn-traffic-sign-detection," Kaggle Notebook. [Trực tuyến]. Địa chỉ: https://www.kaggle.com/code/duchung03/yolo11n-vn-traffic-sign-detection (truy cập 05/12/2026).
+kaggle_epoch|epochandchill, "vietnam-traffic-sign-with-yolo11s-map-50-0-98," Kaggle Notebook. [Trực tuyến]. Địa chỉ: https://www.kaggle.com/code/epochandchill/vietnam-traffic-sign-with-yolo11s-map-50-0-98 (truy cập 05/12/2026).
+yolov8|G. Jocher, A. Chaurasia, and J. Qiu, "Ultralytics YOLOv8," phần mềm, 2023. [Trực tuyến]. Địa chỉ: https://docs.ultralytics.com/models/yolov8/ (truy cập 05/12/2026).
+yolo11|G. Jocher and J. Qiu, "Ultralytics YOLO11," phần mềm, 2024. [Trực tuyến]. Địa chỉ: https://docs.ultralytics.com/models/yolo11/ (truy cập 05/12/2026).
+yolo|J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, "You only look once: Unified, real-time object detection," arXiv:1506.02640, 2015.
+frcnn|S. Ren, K. He, R. Girshick, and J. Sun, "Faster R-CNN: Towards real-time object detection with region proposal networks," arXiv:1506.01497, 2015.
+fpn|T.-Y. Lin, P. Dollár, R. Girshick, K. He, B. Hariharan, and S. Belongie, "Feature pyramid networks for object detection," arXiv:1612.03144, 2016.
+mobilenetv3|A. Howard *et al.*, "Searching for MobileNetV3," in *Proc. IEEE/CVF International Conference on Computer Vision (ICCV)*, 2019, arXiv:1905.02244.
+coco|T.-Y. Lin *et al.*, "Microsoft COCO: Common objects in context," arXiv:1405.0312, 2014.
+detr|N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov, and S. Zagoruyko, "End-to-end object detection with transformers," arXiv:2005.12872, 2020.
+rtdetr|Y. Zhao, W. Lv, S. Xu, J. Wei, G. Wang, Q. Dang, Y. Liu, and J. Chen, "DETRs beat YOLOs on real-time object detection," arXiv:2304.08069, 2023 (bản v3, 2024).
+yolo26|G. Jocher, J. Qiu, M. Liu, S. Lyu, F. C. Akyon, and M. E. Kalfaoglu, "Ultralytics YOLO26: Unified real-time end-to-end vision models," arXiv:2606.03748, 2026.
+ul_rtdetr|Ultralytics, "RT-DETR (Realtime Detection Transformer)," tài liệu Ultralytics. [Trực tuyến]. Địa chỉ: https://docs.ultralytics.com/models/rtdetr/ (truy cập 05/12/2026).
+ul_docs|Ultralytics, "Model Training," "Model Export" và "YOLO26," tài liệu Ultralytics. [Trực tuyến]. Địa chỉ: https://docs.ultralytics.com/modes/train/, https://docs.ultralytics.com/modes/export/, https://docs.ultralytics.com/models/yolo26/ (truy cập 05/12/2026).
+tv_frcnn|PyTorch, "fasterrcnn_mobilenet_v3_large_fpn," tài liệu torchvision. [Trực tuyến]. Địa chỉ: https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.fasterrcnn_mobilenet_v3_large_fpn.html (truy cập 05/12/2026).
+pycocotools|pycocotools 2.0.11, Python Package Index. [Trực tuyến]. Địa chỉ: https://pypi.org/project/pycocotools/ (truy cập 05/12/2026).
+cswyolo|Q. Shen, Y. Li, Y. Zhang, L. Zhang, S. Liu, and J. Wu, "CSW-YOLO: A traffic sign small target detection algorithm based on YOLOv8," *PLoS One*, vol. 20, no. 3, Art. no. e0315334, 2025, doi: 10.1371/journal.pone.0315334.
+yolots|J. Chen, H. Huang, R. Zhang, N. Lyu, Y. Guo, H.-N. Dai, and H. Yan, "YOLO-TS: Real-time traffic sign detection with enhanced accuracy using optimized receptive fields and anchor-free fusion," arXiv:2410.17144, 2024.
+onnxrt|ONNX Runtime, "Execution Providers," tài liệu ONNX Runtime. [Trực tuyến]. Địa chỉ: https://onnxruntime.ai/docs/execution-providers/ (truy cập 05/12/2026).
+openvino|Intel, "OpenVINO Documentation." [Trực tuyến]. Địa chỉ: https://docs.openvino.ai/2026/index.html (truy cập 05/12/2026).
+tensorrt|NVIDIA, "NVIDIA TensorRT Documentation." [Trực tuyến]. Địa chỉ: https://docs.nvidia.com/deeplearning/tensorrt/latest/index.html (truy cập 05/12/2026).
+ul_license|Ultralytics, "Ultralytics Licensing" và kho mã ultralytics/ultralytics. [Trực tuyến]. Địa chỉ: https://www.ultralytics.com/license, https://github.com/ultralytics/ultralytics (truy cập 05/12/2026).
+ccbysa|Creative Commons, "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)." [Trực tuyến]. Địa chỉ: https://creativecommons.org/licenses/by-sa/4.0/deed.en (truy cập 05/12/2026).
+fastapi|FastAPI, "Static Files," tài liệu FastAPI. [Trực tuyến]. Địa chỉ: https://fastapi.tiangolo.com/tutorial/static-files/ (truy cập 05/12/2026).
+sqlalchemy|SQLAlchemy, "SQLite," SQLAlchemy 2.0 Documentation. [Trực tuyến]. Địa chỉ: https://docs.sqlalchemy.org/en/20/dialects/sqlite.html (truy cập 05/12/2026).
+vite|Vite, "Getting Started," tài liệu Vite. [Trực tuyến]. Địa chỉ: https://vite.dev/guide/ (truy cập 05/12/2026).
+pytorch_prev|PyTorch, "Previous PyTorch Versions." [Trực tuyến]. Địa chỉ: https://pytorch.org/get-started/previous-versions/ (truy cập 05/12/2026).

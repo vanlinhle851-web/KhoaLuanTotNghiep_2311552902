@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph OFF["Mặt phẳng nghiên cứu (ml/)"]
+        PREP["Chuẩn bị dữ liệu<br/>prepare_data"]
+        TRAIN["Huấn luyện<br/>train, run_queue"]
+        EVAL["Đánh giá thống nhất<br/>evaluate"]
+        BENCH["Xuất mô hình,<br/>đo tốc độ<br/>export, benchmark"]
+        REP["Tổng hợp báo cáo<br/>make_report"]
+    end
+    subgraph ART["Kho artifact trên đĩa"]
+        RAW[("Dữ liệu gốc VNTS")]
+        PROC[("Dữ liệu đã chia")]
+        MODELS[("Trọng số và registry")]
+        REPORTS[("Số liệu, bảng, hình")]
+    end
+    subgraph CORE["Lõi dùng chung (vntsr/)"]
+        CAT["Danh mục 52 lớp"]
+        ENG["Engine suy luận"]
+    end
+    subgraph ON["Mặt phẳng ứng dụng"]
+        API["FastAPI<br/>8 module nghiệp vụ"]
+        DB[("SQLite")]
+        FE["Giao diện React"]
+    end
+    USER(["Người dùng"])
+    RAW --> PREP --> PROC --> TRAIN --> MODELS
+    MODELS --> EVAL --> REPORTS
+    MODELS --> BENCH --> REPORTS
+    REPORTS --> REP --> MODELS
+    CAT --> PREP
+    ENG --> EVAL
+    MODELS --> ENG --> API
+    CAT --> API
+    REPORTS --> API
+    API --> DB
+    USER --> FE --> API

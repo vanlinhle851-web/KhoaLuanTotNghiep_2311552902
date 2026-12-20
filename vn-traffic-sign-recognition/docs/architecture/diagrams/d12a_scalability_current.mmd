@@ -1,0 +1,8 @@
+flowchart LR
+    REQ["Yêu cầu suy luận"] --> TP["Thread pool của Starlette"]
+    TP --> LRU{"Engine đã nạp?<br/>(OrderedDict, tối đa 3)"}
+    LRU -- có --> LOCK["Khoá suy luận<br/>(một ảnh một lúc trên GPU)"]
+    LRU -- chưa --> LD["Nạp + warmup,<br/>đẩy engine ít dùng nhất,<br/>empty_cache"] --> LOCK
+    LOCK --> GPU["GPU (FP32 PyTorch)<br/>hoặc bản export ONNX/OpenVINO<br/>nếu admin bật trong registry"]
+    REQ2["Truy vấn lịch sử/thống kê"] --> IDX["SQLite + chỉ mục<br/>(user_id, created_at), model_id,<br/>class_id, compare_group"]
+    REQ3["Tài nguyên tĩnh"] --> ST["StaticFiles: SPA đã build<br/>(tách chunk react/charts), hình báo cáo"]

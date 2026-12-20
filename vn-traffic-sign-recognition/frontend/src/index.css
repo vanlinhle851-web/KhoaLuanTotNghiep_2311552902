@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Biểu đồ: bề mặt + mực (dùng trong components/charts) */
+    --chart-surface: #ffffff;
+    --chart-grid: #ebe9e3;
+    --chart-axis: #c9c6bd;
+    --chart-ink: #15181c;
+    --chart-ink-2: #676d77;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    min-width: 320px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: rgba(21, 112, 239, 0.22);
+  }
+  :focus-visible {
+    outline: 2px solid #1570ef;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input[type="range"] {
+    accent-color: #1570ef;
+  }
+  img {
+    max-width: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Tấm biển: thẻ nền trắng viền mảnh */
+  .card {
+    @apply rounded-plate border border-paper-line bg-white shadow-plate;
+  }
+  .card-pad {
+    @apply p-4 sm:p-5;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.09em] text-ink-3;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+    font-feature-settings: "zero" 0;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[40px] select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn border-sign-blue-deep bg-sign-blue text-white hover:bg-sign-blue-deep;
+  }
+  .btn-secondary {
+    @apply btn border-paper-line bg-white text-ink hover:border-asphalt-300 hover:bg-paper-soft;
+  }
+  .btn-ghost {
+    @apply btn border-transparent bg-transparent text-ink-2 hover:bg-paper-deep hover:text-ink;
+  }
+  .btn-danger {
+    @apply btn border-sign-red-deep bg-sign-red text-white hover:bg-sign-red-deep;
+  }
+  .btn-sm {
+    @apply min-h-[32px] rounded-md px-2.5 text-[13px];
+  }
+
+  .input {
+    @apply block min-h-[40px] w-full rounded-lg border border-paper-line bg-white px-3 text-sm text-ink placeholder:text-ink-4 transition-colors hover:border-asphalt-300 focus:border-sign-blue focus:outline-none focus:ring-2 focus:ring-sign-blue/20 disabled:bg-paper-soft disabled:text-ink-3;
+  }
+  .input-invalid {
+    @apply border-sign-red focus:border-sign-red focus:ring-sign-red/20;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink-2;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto;
+    scrollbar-width: thin;
+  }
+  .table {
+    @apply w-full border-collapse text-left text-[13px];
+  }
+  .table th {
+    @apply whitespace-nowrap border-b border-paper-line bg-paper-soft px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-3;
+  }
+  .table td {
+    @apply border-b border-paper-line/70 px-3 py-2.5 align-middle;
+  }
+  .table tbody th {
+    @apply whitespace-normal border-b border-paper-line/70 bg-transparent px-3 py-2.5 text-left text-[13px] font-medium normal-case tracking-normal text-ink-2;
+  }
+  .table tbody tr:last-child th {
+    @apply border-b-0;
+  }
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .table tbody tr {
+    @apply transition-colors;
+  }
+  .table tbody tr:hover {
+    @apply bg-paper-soft/70;
+  }
+
+  /* Vạch sơn phân làn (trang trí thanh điều hướng) */
+  .lane-dash {
+    background-image: repeating-linear-gradient(to bottom, #fdb022 0 18px, transparent 18px 36px);
+  }
+  .skeleton {
+    @apply animate-pulse rounded-md bg-paper-deep;
+  }
+  /* Kẻ ô hiệu chuẩn cho vùng ảnh trống */
+  .calib-grid {
+    background-color: #f8f7f4;
+    background-image: linear-gradient(to right, rgba(21, 24, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(21, 24, 28, 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@layer utilities {
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c9c6bd transparent;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Recharts: bỏ viền focus mặc định của vùng vẽ, giữ focus cho phần tử điều khiển */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+.recharts-cartesian-axis-tick-value {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}

@@ -1,0 +1,17 @@
+flowchart LR
+    USR["Người dùng (Internet)"]
+    subgraph VPS["Máy chủ Ubuntu 22.04/24.04 — PROPOSED"]
+        NGX["Nginx :443<br/>TLS, gzip, giới hạn body 10 MB,<br/>Upgrade cho WebSocket"]
+        SVC["systemd: vntsr.service<br/>uvicorn 127.0.0.1:8000"]
+        DATA[("/srv/vntsr/backend/storage<br/>SQLite + uploads")]
+        MOD[("/srv/vntsr/artifacts<br/>chỉ đọc: model, báo cáo")]
+        BK["cron: sao lưu SQLite + uploads"]
+    end
+    TRAIN["Máy huấn luyện có GPU<br/>(máy hiện tại)"]
+
+    USR -->|"HTTPS / WSS"| NGX
+    NGX -->|"HTTP nội bộ"| SVC
+    SVC --> DATA
+    SVC --> MOD
+    BK --> DATA
+    TRAIN -.->|"rsync/scp artifacts sau khi chốt model"| MOD

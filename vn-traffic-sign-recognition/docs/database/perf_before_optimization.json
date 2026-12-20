@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-06T01:19:13",
+  "synthetic": true,
+  "dataset": {
+    "runs": 50000,
+    "items": 135767,
+    "users": 22,
+    "days": 90,
+    "seed": 42,
+    "db_size_mb": 24.5,
+    "seed_seconds": 3.9
+  },
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "client": "FastAPI TestClient trong cùng tiến trình (không tính mạng)",
+    "concurrency": 1
+  },
+  "results": [
+    {
+      "case": "GET /history trang 1 (user)",
+      "url": "/api/v1/history?page=1&page_size=12",
+      "p50_ms": 11.3,
+      "p95_ms": 20.7,
+      "repeat": 15,
+      "response_bytes": 14844
+    },
+    {
+      "case": "GET /history trang 1 (admin, toàn bộ)",
+      "url": "/api/v1/history?page=1&page_size=12",
+      "p50_ms": 14.1,
+      "p95_ms": 21.2,
+      "repeat": 15,
+      "response_bytes": 14672
+    },
+    {
+      "case": "GET /history trang 200 (admin)",
+      "url": "/api/v1/history?page=200&page_size=12",
+      "p50_ms": 15.8,
+      "p95_ms": 30.1,
+      "repeat": 15,
+      "response_bytes": 21592
+    },
+    {
+      "case": "GET /history lọc model + review_status (admin)",
+      "url": "/api/v1/history?model_id=E05_yolo11s&review_status=needs_review",
+      "p50_ms": 38.1,
+      "p95_ms": 94.8,
+      "repeat": 15,
+      "response_bytes": 24474
+    },
+    {
+      "case": "GET /history lọc class_id (admin)",
+      "url": "/api/v1/history?class_id=10",
+      "p50_ms": 43.1,
+      "p95_ms": 79.0,
+      "repeat": 15,
+      "response_bytes": 21794
+    },
+    {
+      "case": "GET /history lọc khoảng ngày 7 ngày (admin)",
+      "url": "/api/v1/history?date_from=2026-11-28&date_to=2026-12-05",
+      "p50_ms": 12.9,
+      "p95_ms": 30.1,
+      "repeat": 15,
+      "response_bytes": 14671
+    },
+    {
+      "case": "GET /stats/overview (user)",
+      "url": "/api/v1/stats/overview",
+      "p50_ms": 75.7,
+      "p95_ms": 130.6,
+      "repeat": 15,
+      "response_bytes": 8229
+    },
+    {
+      "case": "GET /stats/overview (admin, toàn bộ)",
+      "url": "/api/v1/stats/overview",
+      "p50_ms": 1025.6,
+      "p95_ms": 1147.8,
+      "repeat": 15,
+      "response_bytes": 8343
+    },
+    {
+      "case": "GET /history/export.csv (user)",
+      "url": "/api/v1/history/export.csv",
+      "p50_ms": 433.6,
+      "p95_ms": 512.4,
+      "repeat": 15,
+      "response_bytes": 1640774
+    }
+  ]
+}

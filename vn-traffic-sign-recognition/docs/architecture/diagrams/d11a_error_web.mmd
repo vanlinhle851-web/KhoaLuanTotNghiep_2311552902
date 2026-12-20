@@ -1,0 +1,20 @@
+flowchart TD
+    REQ["Yêu cầu tới /api/v1"] --> V{"Pydantic hợp lệ?"}
+    V -- không --> E422["422 VALIDATION_ERROR + details theo trường"]
+    V -- có --> AUTH{"Xác thực / phân quyền"}
+    AUTH -- lỗi --> E4xx["401 UNAUTHENTICATED / 403 FORBIDDEN"]
+    AUTH -- ok --> BIZ{"Quy tắc nghiệp vụ (BR-*)"}
+    BIZ -- vi phạm --> E400["400/404/409 + mã lỗi cụ thể"]
+    BIZ -- ok --> LOAD{"Nạp model"}
+    LOAD -- lỗi file/định dạng --> E503["503 MODEL_LOAD_FAILED<br/>engine không được đưa vào cache"]
+    LOAD -- ok --> INF{"Suy luận"}
+    INF -- lỗi --> E500["500 INFERENCE_FAILED"]
+    INF -- ok --> TX["Ghi ảnh + INSERT trong Session"]
+    TX --> CM{"COMMIT thành công?"}
+    CM -- không --> RB["Session đóng, không có bản ghi<br/>500 (lỗi chưa xử lý được log stack trace)"]
+    CM -- có --> OK["200 / 201 / 204"]
+
+    E422 & E4xx & E400 & E503 & E500 & RB --> ENV["Envelope {error: {code, message, details}}"]
+    ENV --> SPA{"SPA xử lý"}
+    SPA -- "401 với token đang dùng" --> LOGOUT["Xoá phiên, về /login"]
+    SPA -- khác --> TOAST["Hiện thông báo tiếng Việt theo mã lỗi,<br/>giữ nguyên dữ liệu đã nhập"]

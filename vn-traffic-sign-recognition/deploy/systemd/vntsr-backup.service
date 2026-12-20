@@ -1,0 +1,18 @@
+# /etc/systemd/system/vntsr-backup.service — sao lưu SQLite + ảnh tải lên  [ĐỀ XUẤT]
+# Dùng SQLite Online Backup API nên chạy được khi backend đang phục vụ (scripts/backup_db.py).
+# Bản sao nằm trên cùng server: vẫn phải chép ra ngoài (xem docs/deployment/VPS_OPERATIONS.md mục 11).
+[Unit]
+Description=VN-TSR - sao luu CSDL va anh tai len
+
+[Service]
+Type=oneshot
+User=__SVC_USER__
+Group=__SVC_USER__
+WorkingDirectory=__APP_ROOT__/app
+EnvironmentFile=__APP_ROOT__/.env
+Environment=PYTHONUTF8=1
+ExecStart=__APP_ROOT__/app/.venv/bin/python scripts/backup_db.py backup __APP_ROOT__/backups
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true

@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> running: ml.train bắt đầu (ghi config, data_hash, môi trường)
+    running --> done: Huấn luyện xong, chép best.* sang artifacts/models/<id>/
+    running --> failed: Ngoại lệ (ghi error, thời gian)
+    failed --> running: Chạy lại thủ công (hàng đợi không tự chạy lại trong cùng phiên)
+    done --> [*]

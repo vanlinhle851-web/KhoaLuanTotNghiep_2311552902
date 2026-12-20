@@ -1,0 +1,41 @@
+{
+  "model_id": "E04_yolo11n",
+  "split": "val",
+  "reviewer": "Claude (AI) — xem ảnh, 2026-12-06; cần sinh viên xem lại",
+  "method": "Xem ảnh cắt có ngữ cảnh của từng mẫu (errors_E04_yolo11n_val_bg_audit.jpg) và đối chiếu toàn bộ hộp nhãn gốc của ảnh đó trong data/processed/vnts/annotations_val.json. 'bien_that_thieu_nhan': biển thuộc 52 lớp hiện rõ, không có hộp nhãn nào chồng lên, trong khi cùng loại biển được gán nhãn ở khung hoặc cảnh khác. 'khong_chac': biển bị cắt ở mép khung (chưa rõ quy ước gán nhãn biển bị cắt). 'bao_nham_that': vật không phải biển thuộc 52 lớp (bảng chỉ dẫn lớn, biển quảng cáo).",
+  "verdicts": {
+    "1": "khong_chac",
+    "2": "khong_chac",
+    "3": "khong_chac",
+    "4": "bien_that_thieu_nhan",
+    "5": "bien_that_thieu_nhan",
+    "6": "bien_that_thieu_nhan",
+    "7": "bien_that_thieu_nhan",
+    "8": "bien_that_thieu_nhan",
+    "9": "bien_that_thieu_nhan",
+    "10": "bien_that_thieu_nhan",
+    "11": "bien_that_thieu_nhan",
+    "12": "bien_that_thieu_nhan",
+    "13": "bien_that_thieu_nhan",
+    "14": "bao_nham_that",
+    "15": "bien_that_thieu_nhan",
+    "16": "bao_nham_that",
+    "17": "bao_nham_that",
+    "18": "bien_that_thieu_nhan",
+    "19": "bien_that_thieu_nhan",
+    "20": "bien_that_thieu_nhan",
+    "21": "bien_that_thieu_nhan",
+    "22": "bien_that_thieu_nhan",
+    "23": "bao_nham_that",
+    "24": "khong_chac"
+  },
+  "notes": [
+    "#1–3 (ảnh 0274–0277): nhãn có P.124c ở bên trái ảnh; biển dự đoán là một biển khác bị cắt ở mép phải.",
+    "#4–13 (ảnh 1209–1245, cùng một cảnh): biển P.130 (đĩa xanh viền đỏ) và P.111 hiện rõ nhưng không có nhãn ở hầu hết các khung; riêng ảnh 1242 và 1236 có gán nhãn P.130 / P.111 — nhãn không nhất quán giữa các khung liên tiếp.",
+    "#15 (ảnh 1515): ảnh KHÔNG có hộp nhãn nào dù có ít nhất 3 biển rõ (2 biển giới hạn tốc độ, 1 biển cấm) — một số ảnh 'âm tính' của bộ dữ liệu có thể là ảnh quên gán nhãn.",
+    "#18–22 (ảnh 2694–2696): bảng làn xe được gán nhãn R.415a cả bảng, các đĩa 60 không có nhãn riêng; ở ảnh 2664/2672 cùng loại bảng thì các đĩa 60 lại được gán P.127-60 riêng — quy ước không nhất quán.",
+    "#14, #16, #17: bảng chỉ dẫn hướng lớn (không thuộc 52 lớp) bị nhận nhầm; #23: biển quảng cáo cửa hàng bị nhận nhầm là bến xe buýt.",
+    "Mẫu có tính CỤM: 10/24 mẫu thuộc một cảnh (1209–1245), 5/24 thuộc một cảnh khác (2694–2696). Khoảng tin cậy Wilson giả định các mẫu độc lập nên hẹp hơn thực tế — con số chỉ là chỉ báo định tính về chất lượng nhãn, không phải ước lượng chính xác.",
+    "Ước lượng thô (chỉ minh hoạ): nếu khoảng 2/3 trong 69 'báo nhầm nền' điểm ≥ 0,5 là biển thật thiếu nhãn (~46), precision của E04 tại ngưỡng 0,25 sẽ tăng từ 0,770 lên khoảng 0,81; recall không đổi vì biển thiếu nhãn không nằm trong mẫu số."
+  ]
+}

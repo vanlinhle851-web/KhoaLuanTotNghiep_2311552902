@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-06T18:25:05",
+  "metric_split": "val",
+  "data_hash": {
+    "dataset": "83fba4093c346c2303ba40404e1740706cfd1405",
+    "experiments": {
+      "E01_yolov8n_base": "83fba4093c346c2303ba40404e1740706cfd1405",
+      "E02_yolov8n_noflip": "83fba4093c346c2303ba40404e1740706cfd1405",
+      "E03_yolov8s": "83fba4093c346c2303ba40404e1740706cfd1405",
+      "E04_yolo11n": "83fba4093c346c2303ba40404e1740706cfd1405",
+      "E05_yolo11s": "83fba4093c346c2303ba40404e1740706cfd1405",
+      "E09_yolo11n_960": "83fba4093c346c2303ba40404e1740706cfd1405",
+      "E11_yolov8n_randsplit": "ec725bff648f437cdc07450a41dd1c7f97059aa1",
+      "X01_ref_yolo11m_kaggle": "83fba4093c346c2303ba40404e1740706cfd1405"
+    }
+  },
+  "figures": [
+    {
+      "file": "figures/data_class_distribution.png",
+      "url": "/reports/figures/data_class_distribution.png",
+      "caption": "Phân bố số hộp theo lớp của bộ dữ liệu VNTS (mất cân bằng dạng đuôi dài)",
+      "source": "dataset_stats.json"
+    },
+    {
+      "file": "figures/data_box_size_hist.png",
+      "url": "/reports/figures/data_box_size_hist.png",
+      "caption": "Phân bố kích thước hộp biển báo; phần lớn là vật thể nhỏ theo chuẩn COCO",
+      "source": "data/processed/vnts/labels + manifest.json"
+    },
+    {
+      "file": "figures/data_split_per_class.png",
+      "url": "/reports/figures/data_split_per_class.png",
+      "caption": "Phân bố lớp trong ba tập train/val/test (chia theo cảnh, có phân tầng)",
+      "source": "dataset_stats.json"
+    },
+    {
+      "file": "figures/cmp_map_val.png",
+      "url": "/reports/figures/cmp_map_val.png",
+      "caption": "So sánh mAP giữa các kiến trúc trên tập kiểm định (validation)",
+      "source": "eval/*/metrics_val.json"
+    },
+    {
+      "file": "figures/cmp_training_curves.png",
+      "url": "/reports/figures/cmp_training_curves.png",
+      "caption": "Đường cong mAP@0.5:0.95 trên validation theo epoch",
+      "source": "results.csv của từng run"
+    },
+    {
+      "file": "figures/cmp_ap_by_size.png",
+      "url": "/reports/figures/cmp_ap_by_size.png",
+      "caption": "AP theo cỡ vật thể (chuẩn COCO) của các kiến trúc",
+      "source": "eval/*/metrics_val.json"
+    },
+    {
+      "file": "figures/cmp_ablation_deltas.png",
+      "url": "/reports/figures/cmp_ablation_deltas.png",
+      "caption": "Mức thay đổi mAP@0.5:0.95 của từng thực nghiệm so với run cha",
+      "source": "summary.json (findings)"
+    },
+    {
+      "file": "figures/leakage_split_comparison.png",
+      "url": "/reports/figures/leakage_split_comparison.png",
+      "caption": "Cùng một model, chia ngẫu nhiên theo ảnh cho số đo cao hơn nhiều so với chia theo cảnh do rò rỉ khung hình gần trùng",
+      "source": "summary.json (leakage_study)"
+    },
+    {
+      "file": "figures/direction_flip_ablation.png",
+      "url": "/reports/figures/direction_flip_ablation.png",
+      "caption": "Tắt lật ngang khi tăng cường dữ liệu: AP của các biển có hướng và số lần nhầm giữa hai biển là ảnh gương của nhau (một seed)",
+      "source": "summary.json (direction_study)"
+    },
+    {
+      "file": "figures/best_per_class_ap.png",
+      "url": "/reports/figures/best_per_class_ap.png",
+      "caption": "AP@0.5 theo từng lớp của model E05_yolo11s (n = số hộp thật trong tập val)",
+      "source": "eval/E05_yolo11s/metrics_val.json"
+    },
+    {
+      "file": "figures/best_confusion_matrix.png",
+      "url": "/reports/figures/best_confusion_matrix.png",
+      "caption": "Ma trận nhầm lẫn chuẩn hoá theo hàng của model E05_yolo11s tại ngưỡng vận hành (IoU 0,5)",
+      "source": "eval/E05_yolo11s/confusion_val.npy"
+    }
+  ]
+}

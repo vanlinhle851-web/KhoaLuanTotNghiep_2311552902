@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> auto: Tạo lượt, mọi biển có điểm ≥ 0.60 (hoặc không có biển nào)
+    [*] --> needs_review: Tạo lượt, có ít nhất một biển điểm < 0.60 (BR-DET-05)
+    needs_review --> reviewed: Mọi biển chưa tin cậy đã có phản hồi (BR-DET-06)
+    reviewed --> needs_review: Xoá phản hồi của một biển chưa tin cậy
+    auto --> auto: Phản hồi bất kỳ (không đổi trạng thái)
+    auto --> [*]: Xoá lượt
+    needs_review --> [*]: Xoá lượt
+    reviewed --> [*]: Xoá lượt

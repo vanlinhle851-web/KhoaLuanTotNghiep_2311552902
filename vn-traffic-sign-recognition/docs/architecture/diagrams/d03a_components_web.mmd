@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph FE["frontend/src"]
+        FA["features/auth<br/>Đăng nhập, đăng ký"]
+        FD["features/detect<br/>Nhận diện ảnh"]
+        FC["features/compare<br/>So sánh đa kiến trúc"]
+        FR["features/realtime<br/>Camera thời gian thực"]
+        FX["features/experiments<br/>Bảng kết quả thực nghiệm"]
+        FO["Lịch sử, thống kê, danh mục,<br/>quản trị (các feature còn lại)"]
+        LA["lib/api<br/>client có kiểu, xử lý lỗi"]
+        LU["lib/auth<br/>AuthContext, token"]
+        CMP["components<br/>RunViewer, BoxLayer, charts"]
+    end
+
+    subgraph BE["backend/app"]
+        DEP["deps.py<br/>current_user, require_admin, audit"]
+        R1["routers/auth.py"]
+        R2["routers/catalog.py"]
+        R3["routers/detect.py"]
+        R4["routers/history.py"]
+        R5["routers/experiments.py"]
+        S1["services/model_service.py"]
+        S2["services/detection_service.py"]
+        INF["db.py, models.py, security.py,<br/>errors.py, config.py, schemas.py"]
+    end
+
+    subgraph CORE["vntsr (lõi dùng chung)"]
+        CAT["catalog.py + data/signs.json<br/>52 lớp biển báo"]
+        ENG["engines/<br/>base, ultra, frcnn"]
+    end
+
+    FA & FD & FC & FR & FX & FO --> LA
+    FA --> LU
+    FD & FC --> CMP
+    LA -->|"REST /api/v1"| R1 & R2 & R3 & R4 & R5
+    FR -->|"WebSocket /api/v1/realtime"| R3
+    R1 & R2 & R3 & R4 --> DEP
+    R2 --> S1
+    R3 --> S1 & S2
+    R2 --> CAT
+    S2 --> CAT
+    S1 --> ENG
+    R1 & R4 & S2 & DEP --> INF

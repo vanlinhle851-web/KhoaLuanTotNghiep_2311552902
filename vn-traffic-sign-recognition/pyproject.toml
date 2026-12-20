@@ -1,0 +1,24 @@
+[project]
+name = "vn-traffic-sign-recognition"
+version = "0.1.0"
+description = "VN-TSR — Nghiên cứu tối ưu đa kiến trúc Deep Learning trong hệ thống nhận diện biển báo giao thông Việt Nam"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q -m 'not e2e and not slow'"
+markers = [
+  "e2e: kiểm thử giao diện bằng Playwright, cần server đang chạy",
+  "slow: cần trọng số model thật / dữ liệu thật",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+exclude = ["ai-engineering-prompts", "frontend", "data", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "E741"]

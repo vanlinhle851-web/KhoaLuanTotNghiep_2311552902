@@ -1,0 +1,13 @@
+flowchart TD
+    S(["Admin bật/tắt model hoặc đặt mặc định"]) --> AD{"role = admin?"}
+    AD -- không --> E403["403 FORBIDDEN"]
+    AD -- có --> EX{"Model có trong registry?"}
+    EX -- không --> E404["404 NOT_FOUND"]
+    EX -- có --> D1{"Tắt model đang là mặc định?"}
+    D1 -- có --> E1["400 CANNOT_DISABLE_DEFAULT (BR-MDL-02)"]
+    D1 -- không --> D2{"Bỏ cờ mặc định của model mặc định?"}
+    D2 -- có --> E2["400 DEFAULT_REQUIRED (BR-MDL-01)"]
+    D2 -- không --> D3{"Đặt mặc định cho model đang tắt?"}
+    D3 -- có --> E3["400 MODEL_DISABLED (BR-MDL-03)"]
+    D3 -- không --> W["UPDATE model_settings<br/>(đặt mặc định → bỏ cờ ở model khác)<br/>+ INSERT audit_logs"]
+    W --> OK(["200 OK"])

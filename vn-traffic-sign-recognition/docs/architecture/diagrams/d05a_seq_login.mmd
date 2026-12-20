@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant SPA
+    participant API as API /auth/login
+    participant DB
+    U->>SPA: Nhập tên đăng nhập, mật khẩu
+    SPA->>API: POST /api/v1/auth/login {username, password}
+    API->>DB: SELECT users WHERE lower(username) = lower(:u)
+    alt Không có user hoặc bcrypt.checkpw sai
+        API-->>SPA: 401 INVALID_CREDENTIALS
+    else Tài khoản bị khoá (is_active = false, BR-IAM-03)
+        API-->>SPA: 403 ACCOUNT_LOCKED
+    else Hợp lệ
+        API->>DB: INSERT audit_logs (auth.login), COMMIT
+        API->>API: create_token(sub = user.id, role, exp = now + 720 phút)
+        API-->>SPA: 200 {access_token, user}
+        SPA->>SPA: Lưu token (localStorage), AuthContext cập nhật
+        SPA-->>U: Chuyển tới trang Nhận diện
+    end

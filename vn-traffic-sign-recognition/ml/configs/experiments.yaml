@@ -1,0 +1,114 @@
+# Ma trận thực nghiệm đa kiến trúc — mỗi thực nghiệm đổi MỘT yếu tố so với run cha (parent).
+# Chọn model / siêu tham số chỉ dựa trên tập validation; tập test chỉ dùng ở bước đánh giá cuối.
+defaults:
+  data: data/processed/vnts/data.yaml
+  out_dir: artifacts/experiments
+  models_dir: artifacts/models
+  pretrained_dir: artifacts/pretrained
+  seed: 42
+  epochs: 60
+  patience: 15          # early stopping theo fitness trên validation
+  imgsz: 640
+  batch: 16
+  workers: 4
+  device: 0
+  amp: true
+  train_args: {}        # tham số bổ sung truyền thẳng cho trainer (augment, optimizer, ...)
+
+experiments:
+  # ---- Baseline -----------------------------------------------------------
+  E01_yolov8n_base:
+    family: ultralytics
+    arch: YOLOv8n
+    weights: yolov8n.pt
+    role: baseline
+    hypothesis: "Baseline: YOLOv8n fine-tune từ COCO với cấu hình mặc định của Ultralytics (có lật ngang)."
+  # ---- H1: augmentation theo miền (tắt lật ngang vì biển có tính hướng trái/phải) ------
+  E02_yolov8n_noflip:
+    family: ultralytics
+    arch: YOLOv8n
+    weights: yolov8n.pt
+    parent: E01_yolov8n_base
+    hypothesis: "H1: tắt lật ngang (fliplr=0) cải thiện các lớp phụ thuộc hướng (rẽ trái/phải, ngoặt trái/phải)."
+    train_args: {fliplr: 0.0}
+  # ---- H2: so sánh kiến trúc (cùng dữ liệu, cùng imgsz, cùng augmentation E02) ----------
+  E03_yolov8s:
+    family: ultralytics
+    arch: YOLOv8s
+    weights: yolov8s.pt
+    parent: E02_yolov8n_noflip
+    hypothesis: "H2a: tăng dung lượng mô hình (n -> s) cải thiện mAP, đổi lại độ trễ và kích thước."
+    batch: 8
+    train_args: {fliplr: 0.0}
+  E04_yolo11n:
+    family: ultralytics
+    arch: YOLO11n
+    weights: yolo11n.pt
+    parent: E02_yolov8n_noflip
+    hypothesis: "H2b: kiến trúc YOLO11 (C3k2 + C2PSA) cho mAP cao hơn YOLOv8 ở cùng cỡ nano."
+    train_args: {fliplr: 0.0}
+  E05_yolo11s:
+    family: ultralytics
+    arch: YOLO11s
+    weights: yolo11s.pt
+    parent: E04_yolo11n
+    hypothesis: "H2c: YOLO11s là điểm cân bằng độ chính xác / tốc độ tốt nhất trên GPU 4 GB."
+    batch: 8
+    train_args: {fliplr: 0.0}
+  E06_yolo26n:
+    family: ultralytics
+    arch: YOLO26n
+    weights: yolo26n.pt
+    parent: E02_yolov8n_noflip
+    hypothesis: "H2d: YOLO26 (đầu ra end-to-end, không cần NMS) giữ được mAP và giảm độ trễ hậu xử lý."
+    train_args: {fliplr: 0.0}
+  E07_rtdetr_l:
+    family: ultralytics
+    arch: RT-DETR-L
+    weights: rtdetr-l.pt
+    parent: E02_yolov8n_noflip
+    hypothesis: "H2e: detector dựa trên Transformer (RT-DETR) xử lý biển nhỏ tốt hơn nhờ attention toàn cục, đổi lại chi phí tính toán."
+    batch: 4
+    epochs: 20            # giới hạn ngân sách: ~7 phút/epoch trên RTX 3050 4 GB
+    patience: 8
+    train_args: {fliplr: 0.0}
+  E08_frcnn_mnv3:
+    family: torchvision
+    arch: Faster R-CNN MobileNetV3-L FPN
+    weights: fasterrcnn_mobilenet_v3_large_fpn
+    parent: E02_yolov8n_noflip
+    hypothesis: "H2f: detector hai giai đoạn (Faster R-CNN) làm mốc so sánh kinh điển với họ một giai đoạn."
+    batch: 4
+    epochs: 30
+    patience: 8
+    train_args: {lr: 0.01, momentum: 0.9, weight_decay: 0.0001, min_size: 540, max_size: 960}
+  # ---- H3: độ phân giải đầu vào (46,7% hộp < 32 px ở độ phân giải gốc) ----------------------
+  E09_yolo11n_960:
+    family: ultralytics
+    arch: YOLO11n
+    weights: yolo11n.pt
+    parent: E04_yolo11n
+    hypothesis: "H3: tăng imgsz 640 -> 960 (độ phân giải gốc) cải thiện rõ AP cho biển nhỏ."
+    imgsz: 960
+    batch: 8
+    train_args: {fliplr: 0.0}
+  E10_yolo11s_960:
+    family: ultralytics
+    arch: YOLO11s
+    weights: yolo11s.pt
+    parent: E05_yolo11s
+    hypothesis: "H3b: kết hợp mô hình cỡ s và imgsz 960 cho mAP cao nhất trong ngân sách phần cứng."
+    imgsz: 960
+    batch: 4
+    epochs: 40            # giới hạn ngân sách thời gian huấn luyện
+    train_args: {fliplr: 0.0}
+  # ---- H4: nghiên cứu rò rỉ dữ liệu — cùng cấu hình E02 nhưng chia NGẪU NHIÊN theo ảnh ------------
+  E11_yolov8n_randsplit:
+    family: ultralytics
+    arch: YOLOv8n
+    weights: yolov8n.pt
+    parent: E02_yolov8n_noflip
+    role: leakage-study
+    data: data/processed/vnts_random/data.yaml
+    hypothesis: "H4: chia ngẫu nhiên theo ảnh (khung hình liên tiếp rơi vào cả train và test) thổi phồng mAP so với chia theo cảnh."
+    train_args: {fliplr: 0.0}

@@ -1,0 +1,21 @@
+flowchart TD
+    S(["Người dùng chọn ảnh, model, ngưỡng"]) --> AU{"JWT hợp lệ và<br/>tài khoản đang hoạt động?"}
+    AU -- không --> E401["401 UNAUTHENTICATED"]
+    AU -- có --> K{"kind là image<br/>hoặc snapshot?"}
+    K -- không --> E400a["400 VALIDATION_ERROR"]
+    K -- có --> M{"BR-DET-03: model có trong registry<br/>và đang bật? (trống → mặc định)"}
+    M -- không --> E404["404 NOT_FOUND (model)<br/>hoặc 400 MODEL_DISABLED"]
+    M -- có --> T{"BR-DET-02: conf ∈ [0.05, 0.95],<br/>iou ∈ [0.1, 0.9]?"}
+    T -- không --> E400b["400 INVALID_THRESHOLD"]
+    T -- có --> I{"BR-DET-01: JPEG/PNG/WebP/BMP,<br/>≤ 10 MB, cạnh ∈ [32, 4096]?"}
+    I -- không --> E400c["400 UNSUPPORTED_MEDIA, EMPTY_FILE,<br/>FILE_TOO_LARGE, INVALID_IMAGE,<br/>INVALID_IMAGE_SIZE"]
+    I -- có --> L["Nạp engine (LRU, tối đa 3 model)"]
+    L -- lỗi nạp --> E503["503 MODEL_LOAD_FAILED"]
+    L --> P["Suy luận (khoá tuần tự)"]
+    P -- lỗi --> E500["500 INFERENCE_FAILED"]
+    P --> SV["Lưu ảnh vào storage/uploads/YYYYMM/"]
+    SV --> R{"BR-DET-05: có biển nào<br/>điểm < 0.60?"}
+    R -- có --> NR["review_status = needs_review<br/>item.trusted = false cho biển điểm thấp"]
+    R -- không --> AT["review_status = auto"]
+    NR & AT --> DB["INSERT detection_runs + detection_items<br/>(một transaction, COMMIT)"]
+    DB --> OK(["200 OK: hộp, mã biển, tên tiếng Việt,<br/>điểm, cờ tin cậy, độ trễ"])

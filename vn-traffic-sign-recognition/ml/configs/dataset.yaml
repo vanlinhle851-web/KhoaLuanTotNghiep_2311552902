@@ -1,0 +1,21 @@
+# Cấu hình chuẩn bị dữ liệu VNTS (Vietnam Traffic Signs) — mọi tham số nằm ở đây, không hardcode trong code.
+name: vnts
+version: v1
+source:
+  kaggle_ref: maitam/vietnamese-traffic-signs
+  license: CC-BY-SA-4.0
+  url: https://www.kaggle.com/datasets/maitam/vietnamese-traffic-signs
+raw_dir: data/raw/vnts/archive          # vùng chỉ đọc
+out_dir: data/processed/vnts            # sinh lại được bằng một lệnh
+report_dir: artifacts/reports/data
+seed: 42
+split:
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  # Ảnh là khung hình liên tiếp trích từ video hành trình -> chia theo "cảnh" (nhóm khung liên tiếp)
+  # để khung gần giống nhau không rơi vào hai tập khác nhau (chống rò rỉ dữ liệu).
+  scene_cut_threshold: 30.0             # chênh lệch tuyệt đối trung bình giữa 2 thumbnail xám 32x18 liên tiếp
+  max_scene_len: 40                     # cảnh dài hơn sẽ bị cắt để việc phân tầng theo lớp khả thi
+leakage_check:
+  dhash_size: 8
+  max_hamming: 4                        # cặp ảnh khác tập có khoảng cách Hamming <= ngưỡng được tính là gần trùng
+link_mode: hardlink                     # hardlink | copy

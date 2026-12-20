@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> bat: Xuất hiện trong registry.json (sync_settings khi khởi động)
+    bat --> tat: Admin tắt (chỉ khi không phải mặc định, BR-MDL-02)
+    tat --> bat: Admin bật
+    bat --> mac_dinh: Admin đặt mặc định (model khác mất cờ mặc định)
+    mac_dinh --> bat: Admin đặt model khác làm mặc định
+    note right of mac_dinh
+        Luôn có đúng một model mặc định (BR-MDL-01).
+        Không thể tắt hoặc bỏ cờ trực tiếp.
+    end note

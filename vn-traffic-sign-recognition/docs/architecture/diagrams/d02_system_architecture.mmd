@@ -1,0 +1,48 @@
+flowchart TB
+    subgraph CLIENT["Thiết bị người dùng"]
+        BR["Trình duyệt<br/>React 18 + Vite + TS + Tailwind<br/>TanStack Query, Recharts"]
+        CAM["Camera / tệp ảnh"]
+    end
+
+    subgraph SERVER["Tiến trình uvicorn (một máy)"]
+        direction TB
+        MW["FastAPI app<br/>CORS, envelope lỗi, /api/v1"]
+        subgraph ROUTERS["Routers (backend/app/routers)"]
+            RA["auth"]
+            RC["catalog"]
+            RD["detect (+WebSocket)"]
+            RH["history + stats"]
+            RE["experiments"]
+        end
+        subgraph SERVICES["Services (backend/app/services)"]
+            SM["model_service<br/>registry, LRU engine, khoá suy luận"]
+            SD["detection_service<br/>kiểm tra ảnh/ngưỡng, lưu kết quả"]
+        end
+        ENG["vntsr.engines<br/>UltralyticsEngine / FasterRCNNEngine"]
+        ORM["SQLAlchemy 2 Session"]
+        STATIC["StaticFiles<br/>/reports, SPA (frontend/dist)"]
+    end
+
+    DB[("SQLite<br/>backend/storage/vntsr.db")]
+    FS[("Kho ảnh<br/>backend/storage/uploads/")]
+    ART[("artifacts/<br/>models/registry.json, *.pt, *.pth<br/>reports/summary.json, figures")]
+    GPU["GPU CUDA / CPU"]
+
+    CAM --> BR
+    BR -->|"REST JSON + multipart (đồng bộ)"| MW
+    BR <-->|"WebSocket: khung JPEG ↔ kết quả JSON"| MW
+    BR -->|"GET tĩnh"| STATIC
+    MW --> ROUTERS
+    RD --> SD
+    RD --> SM
+    RC --> SM
+    RH --> ORM
+    RA --> ORM
+    RE -->|"đọc JSON"| ART
+    SD --> ORM
+    SD -->|"ghi ảnh"| FS
+    SM -->|"đọc registry + trọng số"| ART
+    SM --> ENG
+    ENG --> GPU
+    ORM -->|"SQL"| DB
+    STATIC -->|"đọc file"| ART

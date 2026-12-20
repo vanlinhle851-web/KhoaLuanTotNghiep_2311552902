@@ -1,0 +1,678 @@
+{
+  "model_id": "E03_yolov8s",
+  "split": "val",
+  "evaluated_at": "2026-12-06T16:52:29",
+  "model": {
+    "id": "E03_yolov8s",
+    "family": "ultralytics",
+    "arch": "YOLOv8s",
+    "imgsz": 640,
+    "format": "pytorch",
+    "path": "artifacts/models/E03_yolov8s/best.pt",
+    "source": "fine-tuned",
+    "role": null,
+    "parent": "E02_yolov8n_noflip",
+    "hypothesis": "H2a: tăng dung lượng mô hình (n -> s) cải thiện mAP, đổi lại độ trễ và kích thước.",
+    "data": "data/processed/vnts/data.yaml"
+  },
+  "data": {
+    "dataset": "vnts",
+    "version": "v1",
+    "data_hash": "83fba4093c346c2303ba40404e1740706cfd1405",
+    "n_images": 3216,
+    "seed": 42
+  },
+  "n_images": 578,
+  "n_gt": 1431,
+  "n_classes_in_split": 44,
+  "eval_settings": {
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "evaluator": "pycocotools COCOeval bbox"
+  },
+  "map50_95": 0.4836247112736817,
+  "map50": 0.6313323366998085,
+  "map75": 0.5646222520063291,
+  "ap_small": 0.4106441178284818,
+  "ap_medium": 0.4984083196379215,
+  "ap_large": 0.6439509947235655,
+  "ar1": 0.5507442936504029,
+  "ar10": 0.5644481369124346,
+  "ar100": 0.5644481369124346,
+  "ar_small": 0.47738174619586565,
+  "ar_medium": 0.5872663120003673,
+  "ar_large": 0.6855820105820105,
+  "best_f1": {
+    "conf": 0.2,
+    "precision": 0.7789142407553108,
+    "recall": 0.6918238993710691,
+    "f1": 0.7327905255366396
+  },
+  "operating_point": {
+    "conf": 0.2,
+    "source": "self",
+    "precision": 0.7789142407553108,
+    "recall": 0.6918238993710691,
+    "f1": 0.7327905255366396
+  },
+  "pr_curve": [
+    {
+      "conf": 0.05,
+      "precision": 0.6539643515673018,
+      "recall": 0.7435359888190077,
+      "f1": 0.6958796599084369
+    },
+    {
+      "conf": 0.1,
+      "precision": 0.7136900625434329,
+      "recall": 0.7176799440950384,
+      "f1": 0.7156794425087109
+    },
+    {
+      "conf": 0.15,
+      "precision": 0.7537425149700598,
+      "recall": 0.7037037037037037,
+      "f1": 0.7278641127574991
+    },
+    {
+      "conf": 0.2,
+      "precision": 0.7789142407553108,
+      "recall": 0.6918238993710691,
+      "f1": 0.7327905255366396
+    },
+    {
+      "conf": 0.25,
+      "precision": 0.7883986928104575,
+      "recall": 0.6743535988819007,
+      "f1": 0.726930320150659
+    },
+    {
+      "conf": 0.3,
+      "precision": 0.8039049235993209,
+      "recall": 0.6617749825296995,
+      "f1": 0.7259486393254119
+    },
+    {
+      "conf": 0.35,
+      "precision": 0.8197879858657244,
+      "recall": 0.6484975541579315,
+      "f1": 0.7241513850955913
+    },
+    {
+      "conf": 0.4,
+      "precision": 0.8265213442325159,
+      "recall": 0.6359189378057303,
+      "f1": 0.7187993680884677
+    },
+    {
+      "conf": 0.45,
+      "precision": 0.8395872420262664,
+      "recall": 0.6254367575122292,
+      "f1": 0.7168602322787345
+    },
+    {
+      "conf": 0.5,
+      "precision": 0.8540856031128404,
+      "recall": 0.6135569531795947,
+      "f1": 0.714111427409516
+    },
+    {
+      "conf": 0.55,
+      "precision": 0.8640973630831643,
+      "recall": 0.5953878406708596,
+      "f1": 0.7050062060405462
+    },
+    {
+      "conf": 0.6,
+      "precision": 0.875,
+      "recall": 0.5821104122990916,
+      "f1": 0.6991187578682333
+    },
+    {
+      "conf": 0.65,
+      "precision": 0.8800436205016358,
+      "recall": 0.5639412997903563,
+      "f1": 0.6873935264054514
+    },
+    {
+      "conf": 0.7,
+      "precision": 0.8863636363636364,
+      "recall": 0.5450733752620545,
+      "f1": 0.6750324534833404
+    },
+    {
+      "conf": 0.75,
+      "precision": 0.8962148962148963,
+      "recall": 0.5129280223619846,
+      "f1": 0.6524444444444445
+    },
+    {
+      "conf": 0.8,
+      "precision": 0.900804289544236,
+      "recall": 0.469601677148847,
+      "f1": 0.617363344051447
+    },
+    {
+      "conf": 0.85,
+      "precision": 0.9035769828926905,
+      "recall": 0.4060097833682739,
+      "f1": 0.5602700096432015
+    },
+    {
+      "conf": 0.9,
+      "precision": 0.9019189765458422,
+      "recall": 0.29559748427672955,
+      "f1": 0.44526315789473686
+    },
+    {
+      "conf": 0.95,
+      "precision": 0.9206349206349206,
+      "recall": 0.08106219426974144,
+      "f1": 0.1490044958253051
+    }
+  ],
+  "per_class": [
+    {
+      "id": 0,
+      "code": "W.224",
+      "name_vi": "Đường người đi bộ cắt ngang",
+      "group": "nguy_hiem",
+      "n_gt": 63,
+      "ap50_95": 0.5353760178565302,
+      "ap50": 0.6748530428502576,
+      "precision": 0.7301587301587301,
+      "recall": 0.7301587301587301
+    },
+    {
+      "id": 1,
+      "code": "W.205c",
+      "name_vi": "Đường giao nhau (ngã ba bên phải)",
+      "group": "nguy_hiem",
+      "n_gt": 3,
+      "ap50_95": 0.3047524752475247,
+      "ap50": 0.6,
+      "precision": 0.375,
+      "recall": 1.0
+    },
+    {
+      "id": 2,
+      "code": "P.102",
+      "name_vi": "Cấm đi ngược chiều",
+      "group": "cam",
+      "n_gt": 84,
+      "ap50_95": 0.6242853612869282,
+      "ap50": 0.9187031105166106,
+      "precision": 0.9315068493150684,
+      "recall": 0.8095238095238095
+    },
+    {
+      "id": 3,
+      "code": "R.302a",
+      "name_vi": "Phải đi vòng sang bên phải",
+      "group": "hieu_lenh",
+      "n_gt": 87,
+      "ap50_95": 0.6231680649434059,
+      "ap50": 0.9707154009644411,
+      "precision": 0.95,
+      "recall": 0.8735632183908046
+    },
+    {
+      "id": 4,
+      "code": "W.205a",
+      "name_vi": "Giao nhau với đường đồng cấp",
+      "group": "nguy_hiem",
+      "n_gt": 9,
+      "ap50_95": 0.0,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "id": 5,
+      "code": "W.207",
+      "name_vi": "Giao nhau với đường không ưu tiên",
+      "group": "nguy_hiem",
+      "n_gt": 51,
+      "ap50_95": 0.5595347107777419,
+      "ap50": 0.7238151649558355,
+      "precision": 0.775,
+      "recall": 0.6078431372549019
+    },
+    {
+      "id": 6,
+      "code": "W.201a",
+      "name_vi": "Chỗ ngoặt nguy hiểm vòng bên trái",
+      "group": "nguy_hiem",
+      "n_gt": 28,
+      "ap50_95": 0.37288658372592615,
+      "ap50": 0.4945078803850846,
+      "precision": 0.48148148148148145,
+      "recall": 0.4642857142857143
+    },
+    {
+      "id": 7,
+      "code": "P.123a",
+      "name_vi": "Cấm rẽ trái",
+      "group": "cam",
+      "n_gt": 56,
+      "ap50_95": 0.35818018259904044,
+      "ap50": 0.5532504924894855,
+      "precision": 0.6829268292682927,
+      "recall": 0.5
+    },
+    {
+      "id": 8,
+      "code": "I.434a",
+      "name_vi": "Bến xe buýt",
+      "group": "chi_dan",
+      "n_gt": 54,
+      "ap50_95": 0.3475272950031042,
+      "ap50": 0.627574579023921,
+      "precision": 0.8333333333333334,
+      "recall": 0.2777777777777778
+    },
+    {
+      "id": 9,
+      "code": "R.303",
+      "name_vi": "Nơi giao nhau chạy theo vòng xuyến",
+      "group": "hieu_lenh",
+      "n_gt": 13,
+      "ap50_95": 0.0,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "id": 10,
+      "code": "P.130",
+      "name_vi": "Cấm dừng và đỗ xe",
+      "group": "cam",
+      "n_gt": 148,
+      "ap50_95": 0.6543573151941646,
+      "ap50": 0.8580305480360654,
+      "precision": 0.8475609756097561,
+      "recall": 0.9391891891891891
+    },
+    {
+      "id": 11,
+      "code": "I.409",
+      "name_vi": "Chỗ quay xe",
+      "group": "chi_dan",
+      "n_gt": 5,
+      "ap50_95": 0.0,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "id": 12,
+      "code": "R.415a",
+      "name_vi": "Biển gộp làn đường theo phương tiện",
+      "group": "hieu_lenh",
+      "n_gt": 96,
+      "ap50_95": 0.5257995538481456,
+      "ap50": 0.8804928955366695,
+      "precision": 0.8674698795180723,
+      "recall": 0.75
+    },
+    {
+      "id": 13,
+      "code": "W.245a",
+      "name_vi": "Đi chậm",
+      "group": "nguy_hiem",
+      "n_gt": 69,
+      "ap50_95": 0.5982088634679704,
+      "ap50": 0.7484838800972783,
+      "precision": 0.6162790697674418,
+      "recall": 0.7681159420289855
+    },
+    {
+      "id": 14,
+      "code": "P.106a",
+      "name_vi": "Cấm xe tải",
+      "group": "cam",
+      "n_gt": 10,
+      "ap50_95": 0.8521023530924519,
+      "ap50": 0.9369936993699366,
+      "precision": 0.8333333333333334,
+      "recall": 0.5
+    },
+    {
+      "id": 15,
+      "code": "W.203c",
+      "name_vi": "Đường bị thu hẹp về phía phải",
+      "group": "nguy_hiem",
+      "n_gt": 10,
+      "ap50_95": 0.36792079207920797,
+      "ap50": 0.504950495049505,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    {
+      "id": 16,
+      "code": "P.117",
+      "name_vi": "Giới hạn chiều cao",
+      "group": "cam",
+      "n_gt": 12,
+      "ap50_95": 0.2316831683168317,
+      "ap50": 0.25742574257425743,
+      "precision": 1.0,
+      "recall": 0.16666666666666666
+    },
+    {
+      "id": 17,
+      "code": "P.124a",
+      "name_vi": "Cấm quay đầu",
+      "group": "cam",
+      "n_gt": 18,
+      "ap50_95": 0.0891089108910891,
+      "ap50": 0.0957095709570957,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "id": 18,
+      "code": "P.107",
+      "name_vi": "Cấm ô tô khách và ô tô tải",
+      "group": "cam",
+      "n_gt": 16,
+      "ap50_95": 0.770493907083016,
+      "ap50": 0.932970297029703,
+      "precision": 0.9375,
+      "recall": 0.9375
+    },
+    {
+      "id": 19,
+      "code": "P.124d",
+      "name_vi": "Cấm rẽ phải và quay đầu",
+      "group": "cam",
+      "n_gt": 10,
+      "ap50_95": 0.02541254125412541,
+      "ap50": 0.0363036303630363,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "id": 20,
+      "code": "P.103a",
+      "name_vi": "Cấm ô tô",
+      "group": "cam",
+      "n_gt": 8,
+      "ap50_95": 0.6337871287128712,
+      "ap50": 0.8403465346534653,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    {
+      "id": 22,
+      "code": "W.221b",
+      "name_vi": "Gồ giảm tốc phía trước",
+      "group": "nguy_hiem",
+      "n_gt": 11,
+      "ap50_95": 0.19554455445544555,
+      "ap50": 0.23267326732673269,
+      "precision": 0.6666666666666666,
+      "recall": 0.18181818181818182
+    },
+    {
+      "id": 23,
+      "code": "P.111",
+      "name_vi": "Cấm xe hai và ba bánh",
+      "group": "cam",
+      "n_gt": 52,
+      "ap50_95": 0.7152184236445681,
+      "ap50": 0.8883339653499955,
+      "precision": 0.7222222222222222,
+      "recall": 1.0
+    },
+    {
+      "id": 25,
+      "code": "S.505a-XM",
+      "name_vi": "Chỉ dành cho xe máy",
+      "group": "phu",
+      "n_gt": 16,
+      "ap50_95": 0.0485148514851485,
+      "ap50": 0.06930693069306929,
+      "precision": 1.0,
+      "recall": 0.0625
+    },
+    {
+      "id": 26,
+      "code": "W.246a",
+      "name_vi": "Chướng ngoại vật phía trước",
+      "group": "nguy_hiem",
+      "n_gt": 14,
+      "ap50_95": 0.03696369636963696,
+      "ap50": 0.04950495049504951,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "id": 28,
+      "code": "S.505a-XT-CT",
+      "name_vi": "Xe tải và xe công",
+      "group": "phu",
+      "n_gt": 1,
+      "ap50_95": 0.0,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "id": 29,
+      "code": "P.104",
+      "name_vi": "Cấm mô tô và xe máy",
+      "group": "cam",
+      "n_gt": 13,
+      "ap50_95": 0.6182567185289958,
+      "ap50": 0.9943422913719945,
+      "precision": 1.0,
+      "recall": 0.9230769230769231
+    },
+    {
+      "id": 30,
+      "code": "S.505a-XT",
+      "name_vi": "Chỉ dành cho xe tải",
+      "group": "phu",
+      "n_gt": 22,
+      "ap50_95": 0.7435301812531643,
+      "ap50": 0.9209664716471646,
+      "precision": 1.0,
+      "recall": 0.6818181818181818
+    },
+    {
+      "id": 31,
+      "code": "Camera",
+      "name_vi": "Đường có camera giám sát",
+      "group": "khac",
+      "n_gt": 1,
+      "ap50_95": 0.8999999999999999,
+      "ap50": 0.9999999999999999,
+      "precision": 0.25,
+      "recall": 1.0
+    },
+    {
+      "id": 32,
+      "code": "P.123b",
+      "name_vi": "Cấm rẽ phải",
+      "group": "cam",
+      "n_gt": 28,
+      "ap50_95": 0.7667959919652423,
+      "ap50": 0.9420819343932819,
+      "precision": 0.8125,
+      "recall": 0.9285714285714286
+    },
+    {
+      "id": 34,
+      "code": "B.8a",
+      "name_vi": "Cấm xe sơ-mi rơ-moóc",
+      "group": "cam",
+      "n_gt": 12,
+      "ap50_95": 0.3937008165102224,
+      "ap50": 0.43654526166902397,
+      "precision": 0.5384615384615384,
+      "recall": 0.5833333333333334
+    },
+    {
+      "id": 35,
+      "code": "P.137",
+      "name_vi": "Cấm rẽ trái và phải",
+      "group": "cam",
+      "n_gt": 20,
+      "ap50_95": 0.4605060506050605,
+      "ap50": 0.5297029702970297,
+      "precision": 1.0,
+      "recall": 0.4
+    },
+    {
+      "id": 36,
+      "code": "P.139",
+      "name_vi": "Cấm đi thẳng và rẽ phải",
+      "group": "cam",
+      "n_gt": 9,
+      "ap50_95": 0.8725522552255226,
+      "ap50": 1.0,
+      "precision": 0.6,
+      "recall": 1.0
+    },
+    {
+      "id": 37,
+      "code": "W.205b",
+      "name_vi": "Đường giao nhau (ngã ba bên trái)",
+      "group": "nguy_hiem",
+      "n_gt": 9,
+      "ap50_95": 0.8579915134370579,
+      "ap50": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": 38,
+      "code": "P.127-50",
+      "name_vi": "Giới hạn tốc độ (50km/h)",
+      "group": "cam",
+      "n_gt": 8,
+      "ap50_95": 0.6622442244224422,
+      "ap50": 0.9433168316831683,
+      "precision": 0.6666666666666666,
+      "recall": 1.0
+    },
+    {
+      "id": 39,
+      "code": "P.127-60",
+      "name_vi": "Giới hạn tốc độ (60km/h)",
+      "group": "cam",
+      "n_gt": 138,
+      "ap50_95": 0.3423872283286292,
+      "ap50": 0.5414033154355331,
+      "precision": 0.6587301587301587,
+      "recall": 0.6014492753623188
+    },
+    {
+      "id": 40,
+      "code": "P.127-80",
+      "name_vi": "Giới hạn tốc độ (80km/h)",
+      "group": "cam",
+      "n_gt": 37,
+      "ap50_95": 0.692698382557946,
+      "ap50": 0.8926644913416071,
+      "precision": 0.7857142857142857,
+      "recall": 0.8918918918918919
+    },
+    {
+      "id": 41,
+      "code": "P.127-40",
+      "name_vi": "Giới hạn tốc độ (40km/h)",
+      "group": "cam",
+      "n_gt": 51,
+      "ap50_95": 0.49202318220629515,
+      "ap50": 0.7423548556946287,
+      "precision": 0.8292682926829268,
+      "recall": 0.6666666666666666
+    },
+    {
+      "id": 43,
+      "code": "W.239b",
+      "name_vi": "Chiều cao tĩnh không thực tế",
+      "group": "nguy_hiem",
+      "n_gt": 2,
+      "ap50_95": 0.7514851485148513,
+      "ap50": 0.834983498349835,
+      "precision": 0.6666666666666666,
+      "recall": 1.0
+    },
+    {
+      "id": 45,
+      "code": "I.407a",
+      "name_vi": "Đường một chiều",
+      "group": "chi_dan",
+      "n_gt": 28,
+      "ap50_95": 0.34940303405568907,
+      "ap50": 0.6233631333679446,
+      "precision": 0.8333333333333334,
+      "recall": 0.35714285714285715
+    },
+    {
+      "id": 46,
+      "code": "P.131a",
+      "name_vi": "Cấm đỗ xe",
+      "group": "cam",
+      "n_gt": 66,
+      "ap50_95": 0.8001101171986916,
+      "ap50": 0.9885120511456152,
+      "precision": 0.88,
+      "recall": 1.0
+    },
+    {
+      "id": 48,
+      "code": "W.210",
+      "name_vi": "Giao nhau với đường sắt có rào chắn",
+      "group": "nguy_hiem",
+      "n_gt": 1,
+      "ap50_95": 0.9999999999999998,
+      "ap50": 0.9999999999999999,
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    {
+      "id": 49,
+      "code": "P.124c",
+      "name_vi": "Cấm rẽ trái và quay đầu xe",
+      "group": "cam",
+      "n_gt": 30,
+      "ap50_95": 0.77195679800712,
+      "ap50": 1.0,
+      "precision": 0.967741935483871,
+      "recall": 1.0
+    },
+    {
+      "id": 50,
+      "code": "W.201b",
+      "name_vi": "Chỗ ngoặt nguy hiểm vòng bên phải",
+      "group": "nguy_hiem",
+      "n_gt": 12,
+      "ap50_95": 0.33301890189018907,
+      "ap50": 0.4934396296772534,
+      "precision": 0.6666666666666666,
+      "recall": 0.5
+    }
+  ],
+  "latency_eval_ms": {
+    "note": "end-to-end tại conf=0.001, batch 1, GPU — chỉ tham khảo; số đo chính thức ở ml.benchmark",
+    "p50": 38.826899999548914,
+    "p95": 65.53194000152871
+  },
+  "env": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "ultralytics": "8.4.115",
+    "cuda": "12.4",
+    "cuda_available": true,
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_vram_gb": 4.0
+  }
+}

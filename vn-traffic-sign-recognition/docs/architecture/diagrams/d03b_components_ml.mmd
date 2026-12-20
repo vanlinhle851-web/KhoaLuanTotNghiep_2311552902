@@ -1,0 +1,21 @@
+flowchart LR
+    CFG["ml/configs<br/>dataset.yaml, experiments.yaml,<br/>external_models.yaml"]
+    PD["prepare_data.py<br/>kiểm tra, chia theo cảnh, manifest"]
+    TR["train.py / train_frcnn.py<br/>fine-tune từ pretrained COCO"]
+    Q["run_queue.py<br/>hàng đợi sửa được"]
+    EV["evaluate.py<br/>pycocotools, cùng engine với web"]
+    ENS["ensemble.py<br/>WBF đa kiến trúc"]
+    BM["benchmark.py + export.py<br/>ONNX, OpenVINO, TensorRT"]
+    MR["make_report.py + figures.py"]
+    FN["finalize.py<br/>điều phối sau huấn luyện"]
+    REG["registry.py<br/>resolve_model"]
+    ENG["vntsr.engines"]
+
+    CFG --> PD & TR & REG
+    Q -->|"subprocess"| TR
+    FN --> EV & BM & MR
+    EV & BM --> REG
+    EV & BM --> ENG
+    ENS -->|"đọc predictions_*.json"| EV
+    MR -->|"summary.json, registry.json,<br/>bảng CSV, hình PNG"| OUT[("artifacts/")]
+    TR -->|"best.pt / best.pth,<br/>run_meta.json"| OUT

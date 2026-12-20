@@ -1,0 +1,15 @@
+flowchart LR
+    E01["E01 YOLOv8n<br/>cơ sở"] --> E02["E02 YOLOv8n<br/>tắt lật ngang"]
+    E02 --> E03["E03 YOLOv8s"]
+    E02 --> E04["E04 YOLO11n"]
+    E02 --> E06["E06 YOLO26n"]
+    E02 --> E07["E07 RT-DETR-L"]
+    E02 --> E08["E08 Faster R-CNN<br/>MobileNetV3-L FPN"]
+    E04 --> E05["E05 YOLO11s"]
+    E04 --> E09["E09 YOLO11n<br/>ảnh 960 px"]
+    E05 --> E10["E10 YOLO11s<br/>ảnh 960 px"]
+    E02 -.-> E11["E11 YOLOv8n<br/>chia ngẫu nhiên"]
+    classDef done fill:#FFFFFF,stroke:#000000,stroke-width:2px,color:#000000
+    classDef todo fill:#E6E6E6,stroke:#777777,stroke-dasharray:5 4,color:#444444
+    class E01,E02,E03,E04,E05,E09,E11 done
+    class E06,E07,E08,E10 todo

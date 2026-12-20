@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> chua_phan_hoi: Biển được phát hiện (feedback = null)
+    chua_phan_hoi --> correct: Người dùng xác nhận Đúng
+    chua_phan_hoi --> wrong: Người dùng đánh dấu Sai
+    correct --> wrong: Đổi ý
+    wrong --> correct: Đổi ý
+    correct --> chua_phan_hoi: Xoá phản hồi (null)
+    wrong --> chua_phan_hoi: Xoá phản hồi (null)

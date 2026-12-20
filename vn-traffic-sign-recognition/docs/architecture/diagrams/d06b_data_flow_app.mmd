@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph UNTRUSTED["Vùng không tin cậy — thiết bị người dùng"]
+        IMG["Ảnh / khung camera"]
+        FORM["Tham số: model_id, conf, iou, bộ lọc"]
+    end
+    subgraph TRUSTED["Vùng tin cậy — server"]
+        CHK["Kiểm tra: JWT, quyền,<br/>MIME, dung lượng, kích thước,<br/>khoảng ngưỡng (Pydantic + service)"]
+        INF["Suy luận"]
+        STO[("uploads/YYYYMM/uuid.jpg")]
+        DB[("SQLite: runs, items,<br/>users, audit_logs")]
+        AGG["Tổng hợp: /stats/overview<br/>(theo ngày, model, lớp, trạng thái duyệt)"]
+        EXP["Xuất: /history/export.csv"]
+    end
+    VIEW["Giao diện: hộp trên ảnh,<br/>biểu đồ, bảng"]
+
+    IMG --> CHK
+    FORM --> CHK
+    CHK -->|"hợp lệ"| INF
+    CHK -.->|"không hợp lệ: 4xx, không lưu gì"| VIEW
+    INF --> STO
+    INF --> DB
+    DB --> AGG --> VIEW
+    DB --> EXP
+    STO -->|"GET /history/{id}/image<br/>(kiểm quyền chủ sở hữu)"| VIEW

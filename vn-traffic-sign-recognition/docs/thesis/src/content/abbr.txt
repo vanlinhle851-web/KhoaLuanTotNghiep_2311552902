@@ -1,0 +1,35 @@
+AP|Average Precision|Độ chính xác trung bình (diện tích dưới đường precision–recall)
+API|Application Programming Interface|Giao diện lập trình ứng dụng
+AMP|Automatic Mixed Precision|Huấn luyện độ chính xác hỗn hợp tự động
+BCE|Binary Cross-Entropy|Hàm mất mát entropy chéo nhị phân
+CIoU|Complete Intersection over Union|Hàm mất mát IoU đầy đủ (có khoảng cách tâm và tỉ lệ cạnh)
+CNN|Convolutional Neural Network|Mạng nơ-ron tích chập
+COCO|Common Objects in Context|Bộ dữ liệu và chuẩn đánh giá phát hiện đối tượng của Microsoft
+CPU|Central Processing Unit|Bộ xử lý trung tâm
+CSDL|—|Cơ sở dữ liệu
+DETR|Detection Transformer|Mô hình phát hiện đối tượng dựa trên Transformer
+DFL|Distribution Focal Loss|Hàm mất mát tiêu điểm theo phân phối (hồi quy biên hộp)
+FN|False Negative|Âm tính giả (biển có thật nhưng bị bỏ sót)
+FP|False Positive|Dương tính giả (dự đoán không khớp biển nào)
+FPN|Feature Pyramid Network|Mạng kim tự tháp đặc trưng
+FPS|Frames Per Second|Số khung hình xử lý mỗi giây
+GFLOPs|Giga Floating-point Operations|Tỉ phép tính dấu phẩy động (đo khối lượng tính toán)
+GPU|Graphics Processing Unit|Bộ xử lý đồ hoạ
+IoU|Intersection over Union|Tỉ lệ giao trên hợp giữa hai hộp bao
+JSON|JavaScript Object Notation|Định dạng dữ liệu văn bản có cấu trúc
+JWT|JSON Web Token|Mã thông báo xác thực dạng JSON có chữ ký
+mAP|mean Average Precision|Trung bình AP trên các lớp
+NMS|Non-Maximum Suppression|Loại bỏ các hộp trùng không cực đại
+ONNX|Open Neural Network Exchange|Định dạng trao đổi mô hình mạng nơ-ron mở
+PAN|Path Aggregation Network|Mạng tổng hợp đường dẫn đặc trưng
+QCVN|—|Quy chuẩn kỹ thuật quốc gia
+RoI|Region of Interest|Vùng quan tâm
+RPN|Region Proposal Network|Mạng đề xuất vùng
+RT-DETR|Real-Time Detection Transformer|Mô hình DETR thời gian thực
+SGD|Stochastic Gradient Descent|Hạ gradient ngẫu nhiên
+SPA|Single-Page Application|Ứng dụng web một trang
+TP|True Positive|Dương tính thật (dự đoán đúng vị trí và đúng lớp)
+VN-TSR|Vietnam Traffic Sign Recognition|Tên hệ thống của đề tài
+VNTS|Vietnam Traffic Signs|Bộ dữ liệu biển báo giao thông Việt Nam trên Kaggle
+VRAM|Video Random Access Memory|Bộ nhớ của GPU
+YOLO|You Only Look Once|Họ mô hình phát hiện đối tượng một giai đoạn

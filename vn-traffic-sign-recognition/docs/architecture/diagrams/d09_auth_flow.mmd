@@ -1,0 +1,27 @@
+flowchart TD
+    subgraph LOGIN["Cấp phiên"]
+        L1["POST /auth/login"] --> L2{"username (không phân biệt hoa thường)<br/>+ bcrypt.checkpw?"}
+        L2 -- sai --> L401["401 INVALID_CREDENTIALS"]
+        L2 -- đúng --> L3{"is_active?"}
+        L3 -- không --> L403["403 ACCOUNT_LOCKED"]
+        L3 -- có --> L4["JWT HS256 {sub, role, exp = +720 phút}<br/>+ audit auth.login"]
+        L4 --> L5["SPA lưu token (localStorage)"]
+    end
+
+    subgraph REQ["Mỗi yêu cầu"]
+        R1["Header Authorization: Bearer …<br/>(WebSocket, ảnh lịch sử: ?token=…)"] --> R2{"Chữ ký hợp lệ<br/>và chưa hết hạn?"}
+        R2 -- không --> R401["401 UNAUTHENTICATED<br/>SPA tự đăng xuất, về /login"]
+        R2 -- có --> R3{"User còn tồn tại<br/>và is_active? (đọc CSDL)"}
+        R3 -- không --> R401
+        R3 -- có --> R4{"Endpoint /admin/*?"}
+        R4 -- có --> R5{"role = admin<br/>(theo CSDL)?"}
+        R5 -- không --> R403["403 FORBIDDEN"]
+        R5 -- có --> OK["Xử lý"]
+        R4 -- không --> R6{"Truy cập một lượt<br/>nhận diện cụ thể?"}
+        R6 -- có --> R7{"Chủ sở hữu hoặc admin?<br/>(BR-HIS-01)"}
+        R7 -- không --> R403
+        R7 -- có --> OK
+        R6 -- "không (danh sách)" --> R8["scoped(): user thường chỉ thấy<br/>dữ liệu của mình, admin thấy tất cả"] --> OK
+    end
+
+    L5 --> R1

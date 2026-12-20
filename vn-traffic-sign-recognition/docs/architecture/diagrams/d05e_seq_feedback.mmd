@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant SPA
+    participant API as API /history/{run}/items/{item}
+    participant DB
+    SPA->>API: PATCH {feedback: correct | wrong | null}
+    API->>DB: SELECT detection_runs (get_run)
+    alt Không tồn tại
+        API-->>SPA: 404 NOT_FOUND
+    else Không phải chủ sở hữu và không phải admin (BR-HIS-01)
+        API-->>SPA: 403 FORBIDDEN
+    else Hợp lệ
+        API->>DB: UPDATE detection_items.feedback
+        API->>API: BR-DET-06: tính lại review_status (trừ lượt auto)
+        API->>DB: INSERT audit_logs (detection.feedback), COMMIT
+        API-->>SPA: 200 run đã cập nhật
+        SPA->>SPA: Ghi kết quả mới vào cache TanStack Query (lỗi → toast, giữ trạng thái cũ)
+    end

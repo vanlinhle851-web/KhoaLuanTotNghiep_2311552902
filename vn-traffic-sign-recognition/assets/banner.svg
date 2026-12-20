@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Banner VN-TSR — Nhận diện biển báo giao thông Việt Nam, so sánh và tối ưu đa kiến trúc Deep Learning — © Trương Tấn Nghĩa · AI Học Lập Trình">
+  <title>Banner dự án VN-TSR</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCF6EC"/>
+      <stop offset="1" stop-color="#F3E3CC"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#0E4A63" opacity="0.10"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="722" y="52" width="416" height="266" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="380" fill="url(#bg)"/>
+  <rect width="1200" height="380" fill="url(#dots)"/>
+
+  <!-- ================= CHỮ BÊN TRÁI (x 60 → 640) ================= -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="60" y="88" font-size="13" font-weight="700" letter-spacing="2.5" fill="#1E8FA8">KHÓA LUẬN TỐT NGHIỆP · DEEP LEARNING · COMPUTER VISION</text>
+
+    <text x="56" y="182" font-size="96" font-weight="800" letter-spacing="-1">
+      <tspan fill="#0E4A63">VN-</tspan><tspan fill="#F28C1B">TSR</tspan>
+    </text>
+
+    <line x1="60" y1="206" x2="440" y2="206" stroke="#F28C1B" stroke-width="5" stroke-linecap="round" stroke-dasharray="380" stroke-dashoffset="380">
+      <animate attributeName="stroke-dashoffset" from="380" to="0" dur="1.2s" begin="0.2s" fill="freeze"/>
+    </line>
+
+    <text x="60" y="248" font-size="24" font-weight="600" fill="#0E4A63">Nhận diện biển báo giao thông Việt Nam</text>
+    <text x="60" y="279" font-size="17" fill="#0E4A63" opacity="0.85">So sánh &amp; tối ưu đa kiến trúc Deep Learning</text>
+
+    <!-- chip công nghệ -->
+    <g font-size="13" font-weight="600">
+      <rect x="60" y="303" width="141" height="28" rx="14" fill="#0E4A63"/>
+      <text x="130.5" y="322" text-anchor="middle" fill="#FFFFFF">YOLOv8 · YOLO11</text>
+      <rect x="211" y="303" width="82" height="28" rx="14" fill="#3BB8C3"/>
+      <text x="252" y="322" text-anchor="middle" fill="#0E4A63">RT-DETR</text>
+      <rect x="303" y="303" width="120" height="28" rx="14" fill="#F28C1B"/>
+      <text x="363" y="322" text-anchor="middle" fill="#FFFFFF">Faster R-CNN</text>
+      <rect x="433" y="303" width="141" height="28" rx="14" fill="#FCF6EC" stroke="#0E4A63" stroke-width="1.5"/>
+      <text x="503.5" y="322" text-anchor="middle" fill="#0E4A63">FastAPI + React</text>
+    </g>
+
+    <text x="60" y="362" font-size="12" fill="#0E4A63" opacity="0">© Trương Tấn Nghĩa · AI Học Lập Trình
+      <animate attributeName="opacity" from="0" to="0.7" begin="1s" dur="1s" fill="freeze"/>
+    </text>
+  </g>
+
+  <!-- ================= MINH HOẠ BÊN PHẢI (x 700 → 1160) ================= -->
+  <!-- khung hình camera -->
+  <rect x="722" y="52" width="416" height="266" rx="14" fill="#FCF6EC" stroke="#0E4A63" stroke-width="2"/>
+  <g stroke="#0E4A63" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M736 82 V66 H752"/><path d="M1108 66 H1124 V82"/>
+    <path d="M736 288 V304 H752"/><path d="M1108 304 H1124 V288"/>
+  </g>
+  <!-- mặt đường -->
+  <path d="M722 300 L858 210 H1002 L1138 300" fill="#F3E3CC" stroke="none" clip-path="url(#frame)"/>
+  <line x1="930" y1="222" x2="930" y2="300" stroke="#FFB547" stroke-width="4" stroke-dasharray="12 10">
+    <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="1.6s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- biển 1: P.102 cấm đi ngược chiều (tròn) -->
+  <g>
+    <line x1="808" y1="196" x2="808" y2="268" stroke="#0E4A63" stroke-width="4"/>
+    <circle cx="808" cy="150" r="42" fill="#F28C1B" stroke="#FCF6EC" stroke-width="4"/>
+    <rect x="782" y="143" width="52" height="14" rx="2" fill="#FCF6EC"/>
+    <circle cx="808" cy="150" r="54" fill="none" stroke="#3BB8C3" stroke-width="2.5" stroke-dasharray="10 8">
+      <animateTransform attributeName="transform" type="rotate" from="0 808 150" to="360 808 150" dur="12s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <!-- biển 2: W.207 giao nhau (tam giác cảnh báo) -->
+  <g>
+    <line x1="948" y1="196" x2="948" y2="250" stroke="#0E4A63" stroke-width="4"/>
+    <path d="M948 112 L996 196 H900 Z" fill="#FFB547" stroke="#F28C1B" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M948 140 V184 M932 170 H964" stroke="#0E4A63" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- biển 3: R.302a hiệu lệnh (tròn xanh) -->
+  <g>
+    <line x1="1074" y1="166" x2="1074" y2="268" stroke="#0E4A63" stroke-width="4"/>
+    <circle cx="1074" cy="132" r="34" fill="#1E8FA8"/>
+    <path d="M1060 118 L1088 146 M1088 128 V146 H1070" stroke="#FCF6EC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- hộp nhận diện xuất hiện lần lượt -->
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700">
+    <g opacity="0">
+      <rect x="760" y="102" width="96" height="96" fill="none" stroke="#1E8FA8" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <rect x="760" y="80" width="52" height="20" rx="3" fill="#0E4A63"/>
+      <text x="786" y="94" text-anchor="middle" fill="#FFFFFF">P.102</text>
+      <animate attributeName="opacity" from="0" to="1" begin="0.8s" dur="0.4s" fill="freeze"/>
+    </g>
+    <g opacity="0">
+      <rect x="893" y="104" width="110" height="100" fill="none" stroke="#1E8FA8" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <rect x="893" y="82" width="54" height="20" rx="3" fill="#0E4A63"/>
+      <text x="920" y="96" text-anchor="middle" fill="#FFFFFF">W.207</text>
+      <animate attributeName="opacity" from="0" to="1" begin="1.4s" dur="0.4s" fill="freeze"/>
+    </g>
+    <g opacity="0">
+      <rect x="1034" y="92" width="80" height="80" fill="none" stroke="#1E8FA8" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <rect x="1034" y="70" width="62" height="20" rx="3" fill="#0E4A63"/>
+      <text x="1065" y="84" text-anchor="middle" fill="#FFFFFF">R.302a</text>
+      <animate attributeName="opacity" from="0" to="1" begin="2s" dur="0.4s" fill="freeze"/>
+    </g>
+  </g>
+
+  <!-- tia quét -->
+  <g clip-path="url(#frame)">
+    <line x1="722" y1="60" x2="1138" y2="60" stroke="#3BB8C3" stroke-width="2" opacity="0.55">
+      <animate attributeName="y1" values="60;312;60" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="60;312;60" dur="4s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- vòng tỏa sáng -->
+  <circle cx="808" cy="150" r="42" fill="none" stroke="#F28C1B" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="42;64" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- nhãn khung -->
+  <text x="1124" y="342" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#0E4A63" opacity="0.7">52 lớp biển · bộ dữ liệu VNTS</text>
+</svg>

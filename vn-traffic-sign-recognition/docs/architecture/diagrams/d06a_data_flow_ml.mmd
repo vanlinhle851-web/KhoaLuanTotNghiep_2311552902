@@ -1,0 +1,25 @@
+flowchart LR
+    SRC[("data/raw/vnts/<br/>3.216 ảnh JPG + nhãn YOLO<br/>52 lớp, 8.334 hộp")]
+    VAL["Kiểm tra<br/>ảnh đọc được, toạ độ ∈ [0,1],<br/>lớp hợp lệ, 25 ảnh không có hộp"]
+    SCN["Gom cảnh<br/>chênh lệch thumbnail > 30<br/>hoặc đổi kích thước, tối đa 40 khung"]
+    SPL["Chia nhóm theo cảnh + phân tầng<br/>sửa lớp thiếu ở val/test"]
+    LAY[("data/processed/vnts/<br/>images|labels/{train,val,test}<br/>data.yaml, annotations_{split}.json")]
+    MAN[("manifest.json + data_hash<br/>dataset_stats.json")]
+    RND[("data/processed/vnts_random/<br/>biến thể chia ngẫu nhiên — chỉ cho<br/>nghiên cứu rò rỉ E11")]
+    TRN["Huấn luyện<br/>(chỉ đọc train + val)"]
+    W[("artifacts/models/<id>/best.pt|pth<br/>run_meta.json ghi data_hash")]
+    EVA["Đánh giá<br/>val nhiều lần, test một lần"]
+    REP[("artifacts/reports/<br/>eval/*, summary.json, figures/*.png,<br/>tables/model_comparison.csv")]
+    APP["Ứng dụng web<br/>MOD-07, registry model"]
+    THS["Khóa luận<br/>(bảng, hình)"]
+
+    SRC --> VAL --> SCN --> SPL --> LAY
+    SPL --> MAN
+    VAL --> RND
+    LAY --> TRN --> W
+    RND --> TRN
+    W --> EVA
+    LAY --> EVA
+    EVA --> REP
+    REP --> APP
+    REP --> THS

@@ -1,0 +1,13 @@
+flowchart TD
+    S(["Dữ liệu thô VNTS (Kaggle)"]) --> V{"prepare_data: ảnh đọc được,<br/>nhãn đúng định dạng YOLO, lớp hợp lệ?"}
+    V -- lỗi --> X["Dừng, báo file lỗi"]
+    V -- ok --> SC["Gom khung hình liên tiếp thành cảnh<br/>(237 cảnh)"]
+    SC --> SP["Chia nhóm theo cảnh, phân tầng theo lớp<br/>train 2016 / val 578 / test 622 (seed 42)"]
+    SP --> MF["Ghi manifest + data_hash,<br/>kiểm tra ảnh gần trùng giữa các tập"]
+    MF --> TR["Fine-tune từng kiến trúc từ trọng số pretrained<br/>(E01…E10, hàng đợi run_queue)"]
+    TR --> EV["Đánh giá thống nhất trên VALIDATION<br/>(pycocotools, cùng engine với web)"]
+    EV --> SEL{"Chọn model: mAP@0.5:0.95 val cao nhất,<br/>ưu tiên ≥ 30 FPS GPU"}
+    SEL --> TE["Chấm TEST một lần cho mỗi model"]
+    TE --> BM["Đo độ trễ GPU/CPU, export ONNX/OpenVINO/TensorRT"]
+    BM --> RP["make_report: summary.json, registry.json,<br/>bảng CSV, hình cho khóa luận"]
+    RP --> OK(["Ứng dụng web đọc registry + báo cáo"])

@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant SPA
+    participant API as API /experiments
+    participant FS as artifacts/reports
+    SPA->>API: GET /api/v1/experiments/summary
+    API->>FS: Đọc summary.json (sinh bởi ml.make_report)
+    alt Chưa có file
+        API-->>SPA: 404 REPORT_NOT_READY (kèm lệnh cần chạy)
+    else Có file
+        API-->>SPA: 200 summary (mAP, độ trễ, đường cong huấn luyện, phát hiện)
+        SPA->>FS: GET /reports/figures/*.png (tĩnh)
+    end
